@@ -3106,6 +3106,11 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             position: relative;
         }
         
+        /* The phone link follows the preview in the last paragraph. */
+        .seo-content:not(.expanded) p:last-child .contact-link {
+            visibility: hidden;
+        }
+
         .seo-content.expanded {
             max-height: none;
         }
@@ -3356,46 +3361,6 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         @media (max-width: 1280px) {
             .burger-menu {
                 display: flex;
-            }
-            .nav-menu {
-                position: fixed;
-                top: var(--header-height, 80px);
-                right: -100%;
-                width: 85%;
-                max-width: 350px;
-                height: calc(100vh - var(--header-height, 80px));
-                height: calc(100dvh - var(--header-height, 80px));
-                background: #1a1a1a;
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 40px 30px;
-                gap: 30px;
-                transition: right 0.4s ease;
-                box-shadow: -5px 0 30px rgba(0,0,0,0.3);
-                z-index: 999;
-                border-left: 3px solid var(--red);
-            }
-            .nav-menu.active {
-                right: 0;
-                animation: slideInRight 0.4s ease;
-            }
-            .nav-links {
-                flex-direction: column;
-                align-items: flex-start;
-                width: 100%;
-                gap: 25px;
-            }
-            .nav-link {
-                font-size: 1.2rem;
-            }
-            .header-phone-block {
-                align-items: flex-start;
-                width: 100%;
-                padding-top: 20px;
-                border-top: 1px solid rgba(255,255,255,0.1);
-            }
-            .header-phone {
-                font-size: 1.3rem;
             }
         }
 
@@ -5051,7 +5016,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         <div class="header-wrapper">
             <div class="header-brand">
             <button class="logo-wrapper" type="button" aria-label="Автокай — обновить текущую страницу и вернуться наверх" title="Обновить страницу и вернуться наверх" onclick="reloadCurrentPageFromTop()">
-                <img class="logo-img" src="/img/optimized/logo.webp?v=b841bce2" alt="Автокай" width="836" height="470" decoding="async">
+                <img class="logo-img" src="/img/optimized/logo.webp?v=b841bce2" alt="Автокай" width="440" height="247" decoding="async">
             </button>
             </div>
             
@@ -6132,7 +6097,7 @@ $allStations = $seoData;
             <div>
                 <div class="footer-logo">
                     <div class="footer-logo-img">
-                        <img src="/img/optimized/logo.webp?v=b841bce2" alt="Автокай — выкуп авто" width="836" height="470" decoding="async" loading="lazy">
+                        <img src="/img/optimized/logo.webp?v=b841bce2" alt="Автокай — выкуп авто" width="440" height="247" decoding="async" loading="lazy">
                     </div>
                 </div>
                 <p class="footer-about">
@@ -8041,7 +8006,15 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             const headerHeight = document.getElementById('header').offsetHeight;
             const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12;
             
-            afterPopupHistory(() => window.scrollTo({top: targetPosition, behavior: 'smooth'}));
+            afterPopupHistory(() => {
+                if (e.detail === 0) {
+                    const destination = targetElement.querySelector('h1, h2, h3') || targetElement;
+                    if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
+                    destination.focus({preventScroll: true});
+                }
+                const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+                window.scrollTo({top: targetPosition, behavior});
+            });
             
             // Отправляем событие навигации
             sendMetricaGoal('navigation_click', {
