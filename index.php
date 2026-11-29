@@ -5016,7 +5016,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         <div class="header-wrapper">
             <div class="header-brand">
             <button class="logo-wrapper" type="button" aria-label="Автокай — обновить текущую страницу и вернуться наверх" title="Обновить страницу и вернуться наверх" onclick="reloadCurrentPageFromTop()">
-                <img class="logo-img" src="/img/optimized/logo.webp?v=b841bce2" alt="Автокай" width="440" height="247" decoding="async">
+                <img class="logo-img" src="/img/optimized/logo.webp?v=b841bce2" srcset="/img/optimized/logo-224w.webp 224w, /img/optimized/logo.webp?v=b841bce2 440w" sizes="(max-width: 380px) 100px, (max-width: 600px) 112px, (max-width: 768px) 156px, 196px" alt="Автокай" width="440" height="247" decoding="async">
             </button>
             </div>
             
@@ -6097,7 +6097,7 @@ $allStations = $seoData;
             <div>
                 <div class="footer-logo">
                     <div class="footer-logo-img">
-                        <img src="/img/optimized/logo.webp?v=b841bce2" alt="Автокай — выкуп авто" width="440" height="247" decoding="async" loading="lazy">
+                        <img src="/img/optimized/logo.webp?v=b841bce2" srcset="/img/optimized/logo-224w.webp 224w, /img/optimized/logo.webp?v=b841bce2 440w" sizes="auto, 220px" alt="Автокай — выкуп авто" width="440" height="247" decoding="async" loading="lazy">
                     </div>
                 </div>
                 <p class="footer-about">
