@@ -2689,15 +2689,6 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             height: 100%;
             object-fit: cover;
         }
-        /* Display the existing source avatars without creating duplicate assets. */
-        .review-avatar--source img {
-            position: absolute;
-            max-width: none;
-            width: calc(var(--review-avatar-size) * var(--avatar-scale));
-            height: auto;
-            left: calc(var(--review-avatar-size) * var(--avatar-x));
-            top: calc(var(--review-avatar-size) * var(--avatar-y));
-        }
         .review-author-info { min-width: 0; }
         .review-author-info h3 {
             margin: 0 0 2px;
@@ -5604,8 +5595,8 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             </article>
             <article class="review-card" id="screenshots" aria-labelledby="review-name-4">
                 <div class="review-author">
-                    <span class="review-avatar review-avatar--source" style="--avatar-scale: 10.66666667; --avatar-x: -0.40000000; --avatar-y: -0.33333333" aria-hidden="true">
-                        <img src="/epi/q1.jpg" alt="" loading="lazy" width="1280" height="610" decoding="async">
+                    <span class="review-avatar" aria-hidden="true">
+                        <img src="/img/optimized/review-avatar-q1.webp" alt="" loading="lazy" width="120" height="120" decoding="async">
                     </span>
                     <div class="review-author-info">
                         <h3 id="review-name-4">Екатерина</h3>
@@ -5621,8 +5612,8 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             </article>
             <article class="review-card" aria-labelledby="review-name-5">
                 <div class="review-author">
-                    <span class="review-avatar review-avatar--source" style="--avatar-scale: 10.55833333; --avatar-x: -0.40000000; --avatar-y: -0.26666667" aria-hidden="true">
-                        <img src="/epi/q2.jpg" alt="" loading="lazy" width="1267" height="577" decoding="async">
+                    <span class="review-avatar" aria-hidden="true">
+                        <img src="/img/optimized/review-avatar-q2.webp" alt="" loading="lazy" width="120" height="120" decoding="async">
                     </span>
                     <div class="review-author-info">
                         <h3 id="review-name-5">Мария Белая</h3>
@@ -5638,8 +5629,8 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             </article>
             <article class="review-card" aria-labelledby="review-name-6">
                 <div class="review-author">
-                    <span class="review-avatar review-avatar--source" style="--avatar-scale: 10.61666667; --avatar-x: -0.40000000; --avatar-y: -0.20833333" aria-hidden="true">
-                        <img src="/epi/q3.jpg" alt="" loading="lazy" width="1274" height="608" decoding="async">
+                    <span class="review-avatar" aria-hidden="true">
+                        <img src="/img/optimized/review-avatar-q3.webp" alt="" loading="lazy" width="120" height="120" decoding="async">
                     </span>
                     <div class="review-author-info">
                         <h3 id="review-name-6">Алексей</h3>
