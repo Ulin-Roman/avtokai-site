@@ -3883,6 +3883,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             .vslider-arrow.right { transform: translateX(50%); }
         }
         .evac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .evac-grid picture { display: contents; }
         .evac-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
         .evac-grid .evac-main { grid-column: span 2; max-height: 460px; }
         .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
@@ -5663,9 +5664,18 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         <h2 class="section-title">НАШ <span>ЭВАКУАТОР</span></h2>
         <p class="section-subtitle">Приезжаем сами и бесплатно забираем авто, даже если оно не на ходу</p>
         <div class="evac-grid">
-            <img class="evac-main" src="/img/evac1.jpg" alt="Эвакуатор Автокай с автомобилем" loading="lazy" width="1400" height="1050" decoding="async">
-            <img src="/img/evac2.jpg" alt="Эвакуатор Автокай" loading="lazy" width="900" height="675" decoding="async">
-            <img src="/img/evac3.jpg" alt="Эвакуатор Автокай" loading="lazy" width="900" height="675" decoding="async">
+            <picture>
+                <source type="image/webp" srcset="/img/optimized/evac1-480w.webp 480w, /img/optimized/evac1-800w.webp 800w, /img/optimized/evac1-1400w.webp 1400w" sizes="auto, (max-width: 480px) calc(100vw - 30px), (max-width: 768px) calc(100vw - 40px), (max-width: 1300px) calc(100vw - 50px), 1250px">
+                <img class="evac-main" src="/img/evac1.jpg" alt="Эвакуатор Автокай с автомобилем" loading="lazy" width="1400" height="1050" decoding="async">
+            </picture>
+            <picture>
+                <source type="image/webp" srcset="/img/optimized/evac2-400w.webp 400w, /img/optimized/evac2-900w.webp 900w" sizes="auto, (max-width: 480px) calc(50vw - 23px), (max-width: 768px) calc(50vw - 28px), (max-width: 1300px) calc(50vw - 33px), 617px">
+                <img src="/img/evac2.jpg" alt="Эвакуатор Автокай" loading="lazy" width="900" height="675" decoding="async">
+            </picture>
+            <picture>
+                <source type="image/webp" srcset="/img/optimized/evac3-400w.webp 400w, /img/optimized/evac3-900w.webp 900w" sizes="auto, (max-width: 480px) calc(50vw - 23px), (max-width: 768px) calc(50vw - 28px), (max-width: 1300px) calc(50vw - 33px), 617px">
+                <img src="/img/evac3.jpg" alt="Эвакуатор Автокай" loading="lazy" width="900" height="675" decoding="async">
+            </picture>
         </div>
         <div class="section-cta">
             <button class="btn btn-primary" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
