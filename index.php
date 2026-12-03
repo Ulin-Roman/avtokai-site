@@ -3065,23 +3065,6 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             color: var(--red);
         }
         
-        .footer-studio {
-            margin-top: 20px;
-            font-size: 0.9rem;
-        }
-        
-        .footer-studio a {
-            color: var(--red);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        
-        .footer-studio a:hover {
-            color: white;
-            text-decoration: underline;
-        }
-        
         /* ===== SEO ТЕКСТ ===== */
         .seo-text {
             background: #111;
@@ -4213,27 +4196,12 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         }
         .service-section .section-title { font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; text-transform: none; text-wrap: balance; }
         .service-section .section-subtitle { max-width: 830px; margin-inline: auto; font-size: 1.1rem; }
-        .service-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
         .service-card { min-width: 0; background: white; border: 1px solid #e8eaee; border-radius: 24px; padding: 26px; }
         .service-card > i { color: var(--red); font-size: 1.8rem; margin-bottom: 20px; }
         .service-card h3 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 12px; }
         .service-card p { color: #5b6471; font-size: 1rem; line-height: 1.65; }
-        .service-process { list-style: none; margin: 0; padding: 0; }
-        .service-step-number { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 20px; border-radius: 50%; background: var(--red); color: white; font-size: 1.25rem; font-weight: 800; }
-        .service-final { background: #301718; color: white; }
-        .service-final h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.2; margin-bottom: 24px; }
-        .service-final p { line-height: 1.65; }
-        .page-breadcrumbs { background: #fff; border-bottom: 1px solid #edf0f4; padding-block: 16px; }
-        .page-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 6px 12px; list-style: none; font-size: .875rem; line-height: 1.5; color: #596574; }
-        .page-breadcrumbs li { min-width: 0; overflow-wrap: anywhere; }
-        .page-breadcrumbs li + li::before { content: '›'; margin-right: 12px; color: #8993a0; }
-        .page-breadcrumbs a { color: #bd1f2e; text-decoration: none; }
-        .page-breadcrumbs a:hover { text-decoration: underline; }
-        .page-breadcrumbs a:focus-visible, .context-links a:focus-visible { outline: 3px solid #df2634; outline-offset: 4px; }
+        .context-links a:focus-visible { outline: 3px solid #df2634; outline-offset: 4px; }
         .special-grid.special-grid--context { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
-        .special-grid.special-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        @media (min-width: 1100px) { .special-grid.special-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-        @media (max-width: 600px) { .special-grid.special-grid--four { grid-template-columns: minmax(0, 1fr); } }
         .special-grid--context .special-card p { line-height: 1.6; }
         .context-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
         .context-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 15px; border: 1px solid #e1e6ed; border-radius: 999px; color: #b9202e; background: #fff; text-decoration: none; font-size: .9rem; }
@@ -4245,18 +4213,13 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             .header-phone { font-size: 1.2rem; letter-spacing: 0; }
             .header-callback { padding-inline: 14px; }
         }
-        @media (max-width: 1280px) {
-            .service-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
         @media (max-width: 768px) {
             .hero-content h1 { font-size: clamp(1.8rem, 5.7vw, 2.4rem); }
             .hero-content .hero-home-title { font-size: clamp(1.8rem, 7.7vw, 2.4rem); }
             .hero-price-accent { font-size: 1.7rem; }
             .service-section { padding-block: 55px; }
-            .service-final .btn { white-space: normal; }
         }
         @media (max-width: 480px) {
-            .service-card-grid { grid-template-columns: 1fr; gap: 16px; }
             .service-card { padding: 24px; border-radius: 20px; }
             .hero-buttons .btn { width: 100%; }
         }
@@ -7657,7 +7620,7 @@ function focusPhoneEstimateReturn() {
         // A newly opened policy, success notice or reopened form owns focus.
         if (phoneZoomClosing || phoneHeroModal.classList.contains('active') || document.querySelector('.modal.active, .nav-menu.active')) return;
         let target = modalReturnFocus.get(phoneHeroModal);
-        if (!target || !target.getClientRects().length || (estimateForm.contains(target) && estimateForm.inert)) {
+        if (!target || target === document.body || !target.getClientRects().length || (estimateForm.contains(target) && estimateForm.inert)) {
             target = phoneHeroMedia.matches ? <?= $isPortraitHero ? 'phoneHeroReturnTrigger' : 'phoneHeroTrigger' ?> : estimateForm.querySelector('[name="name"]');
         }
         target?.focus({preventScroll: true});
@@ -7987,6 +7950,16 @@ function updateModalCloseWatcher() {
 window.addEventListener('popstate', syncModalHistory);
 // A reload on a modal entry and a restored page retain the same Back behavior.
 window.addEventListener('pageshow', syncModalHistory);
+
+function openLinkedEstimate() {
+    if (window.location.hash === '#form' && estimateForm.inert && !getTopModalType()) {
+        openModal('estimate');
+    }
+}
+window.addEventListener('hashchange', openLinkedEstimate);
+window.addEventListener('pageshow', event => {
+    if (!event.persisted) openLinkedEstimate();
+});
 // MODAL HISTORY END
 
 window.addEventListener('click', function(e) {
@@ -8011,9 +7984,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         
         const targetId = this.getAttribute('href');
         if (targetId === '#') return;
-<?php if ($isPortraitHero): ?>
-        if (targetId === '#form' && phoneHeroMedia.matches) { openModal('estimate'); return; }
-<?php endif; ?>
+        if (targetId === '#form' && estimateForm.inert) {
+            openModal('estimate');
+            return;
+        }
         
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
