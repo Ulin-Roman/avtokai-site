@@ -2280,6 +2280,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         }
         .evac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .evac-grid picture { display: contents; }
+        .evac-grid picture > source { display: none; }
         .evac-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
         .evac-grid .evac-main { grid-column: span 2; max-height: 460px; }
         .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
