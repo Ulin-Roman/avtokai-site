@@ -1042,69 +1042,69 @@ $publicWhatsAppUrl = preg_replace_callback(
 $stationVisitLandmarks = [];
 if ($isStationHero && is_string($pageText)) {
     $stationVisitGuides = [
-        'Admiralteyskaya' => ['44b7e84d82a33a7b9e29ee9ad8990739a738d2b09673dc054879b576446f3aad', ['Малая Морская улица, д. 4/1']],
-        'Akademicheskaya' => ['cecd49a3f6c04a8586e5de898546fadb16bb3de305f041358c56ecc2fe280325', ['проспект Науки, д. 19, корп. 1']],
-        'Avtovo' => ['1909ce3437b7bd536e807d5bfe9bfd1783734bb10ef5bba11e96b4f4a235c1ea', ['проспект Стачек, д. 90, корп. 2']],
-        'Buharestskaya' => ['e1d525a71021d7ffdc3b88c225f4ae5e60cdad2677d17b9fdcd1ca6ad37f5a07', ['Бухарестская улица, д. 30']],
-        'Chkalovskaya' => ['15cab83c3bdfb3b02dacfcb8fb9708e967e2478318d17d4d1cec668c47e9b94d', ['Большая Зеленина улица, д. 12']],
-        'Chyornaya_rechka' => ['06a0d2757f8018c0179e572f06d11c7df03b61ad537a6c32e894b16d24b43fed', ['улица Савушкина, д. 2']],
-        'Devyatkino' => ['0a35be4172b0f61a724cb247aa48c65fd6e5a9de3d1fa4b042d4d6befb4017dc', ['Мурино, Привокзальная площадь, д. 6']],
-        'Dostoevskaya' => ['19a0b677c93bdcb21c3f137e1ceb7ed621c10556aba11b7d4386d9c1e1b5d7f7', ['Владимирский проспект, д. 21']],
-        'Dunayskaya' => ['f5f9488c71f03a67b2a76930c26446d5e9687523f41dc61fcfb003afc4a89a5c', ['Бухарестская улица, д. 83, сооружение 1']],
-        'Elektrosila' => ['1a632fc69a1eecdd1adf4dddeb586177673a33f8006341e2f6ae4418e9ff52a9', ['Московский проспект, д. 141а']],
-        'Elizarovskaya' => ['8ba4746f9bf2dd13ac9e88e7b7e80192b52a02e2c3f770e51f2d5d05fe7dc4b6', ['улица Бабушкина, д. 10']],
-        'Frunzenskaya' => ['22c319615f0f7ec2534e4b3c620b2aea84b0392a86d9d5a8bba887f96ca1e6fc', ['Московский проспект, д. 71']],
-        'Gornyy_institut' => ['967e1f09af138ccbce73f7da1b7f0ca418072dd6f4fd1b1dccf4c731548dc7b6', ['Большой проспект В. О., д. 66, стр. 1']],
-        'Gostinyy_dvor' => ['bdfafc47082085897759c9f8b5dc18b55b9da7ab9e12cf2ffc846efd146c608e', ['Невский проспект, д. 35']],
-        'Grazhdanskiy_prospekt' => ['d4ee02093d3cd23e6fb504046256166a0a81f8c9436adf747987b85dc89a92a3', ['Гражданский проспект, д. 116, корп. 1']],
-        'Kirovskiy_zavod' => ['46f47c0e40f885b2281f71d162544e6b787d30f9b80b273f5b701b5fb7b069a3', ['проспект Стачек, д. 70']],
-        'Komendantskiy_prospekt' => ['6c1215e7f7e86e2d04b62e88762164de1ba4d1cd8db20d0deb1db9ad53234dc8', ['Комендантский проспект, д. 12, сооружение 1']],
-        'Kupchino' => ['9a12f151d33db4d1856d9e6e5d24bd9fc2dc2bedd32f9602a40e6c95fa29ecd5', ['Витебский проспект, д. 108']],
-        'Ladozhskaya' => ['fd0194edee7a35636a2aa8a7e1d9001116c5f5a29e756612f07dfff397370687', ['Заневский проспект, д. 69']],
-        'Leninskiy_prospekt' => ['20680606f4b64385f3ac52db7eaa0d600ddfeb034de379bad48b1d27e8fe2171', ['бульвар Новаторов, сооружение 1']],
-        'Ligovskiy_prospekt' => ['065a98fcc2975f1f00772afd911502b0dcbcb8297d0e8ad730a4c96caf90722f', ['Лиговский проспект, д. 88']],
-        'Lomonosovskaya' => ['becb6441344916b57c92dbc8f450a10413c0013aa661279937a54d7878c62172', ['улица Бабушкина, д. 69']],
-        'Mezhdunarodnaya' => ['48027cb6d0634e1ed165c601106d5b471301852b49590a00f144c23da428e5e8', ['улица Белы Куна, д. 3']],
-        'Moskovskie_vorota' => ['52ccbbd6f698baea4cd480d38f2696c23d5c03c899098dd7a8ce1d0cb76ae959', ['Московский проспект, д. 103']],
-        'Narvskaya' => ['7cb0c62f9cbc68597826f361ad72a3176550328cc00d943a3e2412c52aa4e27e', ['площадь Стачек, д. 2']],
-        'Nevskiy_prospekt' => ['e7b65f891c0e12c54dcdde57e0a4e0d62f8d217d4acb16df225941d8657b5502', ['Невский проспект, сооружение 2', 'Невский проспект, д. 30']],
-        'Novocherkasskaya' => ['81b92f15f6c3a1195dfe142f5829ba74cc3794dce644b6abda590e60087e0e60', ['Заневская площадь, сооружение 1']],
-        'Obuhovo' => ['85d437462830dd0aa64b65c1a6fe268975658317b4ff5101b94e866a21972b83', ['улица Грибакиных, д. 27']],
-        'Obvodnyy_kanal' => ['1f7d077b3ecaf5dcf829e673596596e16fb0ee0239b1419e98d30de1042904db', ['Лиговский проспект, д. 153']],
-        'Ozerki' => ['1ad6997a8e323aa1a69ea5e3aa030c37f9db5214363fd75e86f3974eaf848a05', ['Выборгское шоссе, д. 1']],
-        'Park_Pobedy' => ['8be3093fb3f3a8026a0d19efa9d894e1fc13c145a9d42086ed006f466b4f4aed', ['Московский проспект, д. 188']],
-        'Parnas' => ['490a038eb163795caadcf1d2cff18930ff9a15436f8fc38ce5615bec752838c3', ['пос. Парголово, проспект Энгельса, д. 162']],
-        'Petrogradskaya' => ['a0913ba35b426dbef25662a52b2ea8f2a1771060c054384d2ce46c88fdbe39ff', ['Каменноостровский проспект, д. 37']],
-        'Pionerskaya' => ['84353c1f219e69c7dcf2d9d336bf9f12862be1d2623d1e193164e30cbb1107a6', ['Коломяжский проспект, д. 24']],
-        'Ploshchad_Aleksandra_Nevskogo-1' => ['e872629fb6a668004a6009efdd1f8deb5a04384b916a5a04f6d264cd2270eb40', ['площадь Александра Невского, д. 2']],
-        'Ploshchad_Aleksandra_Nevskogo-2' => ['d9477d73bc13414c94412df1dc07b409e72fb7f3bec4008ef9111af3776ba705', ['Чернорецкий переулок, д. 3']],
-        'Ploshchad_Lenina' => ['baf1cbaa5372c5d4013af908b1850086984f939e580c8fb6bc9f4f9feaa6a6b7', ['площадь Ленина, д. 6', 'Боткинская улица, д. 5']],
-        'Ploshchad_Muzhestva' => ['f2a60dcb01be6abba1c4e16ddfc07858a0117eea8b3b62d6586b4862294dd144', ['Политехническая улица, д. 17, корп. 1']],
-        'Ploshchad_Vosstaniya' => ['03780fd27e1fea095464946520e7db22698f5ae835dde9d0fc981d3edc723396', ['площадь Восстания, д. 2', 'Невский проспект, д. 85']],
-        'Politehnicheskaya' => ['cc48fcc54831ec6a3354cc3cc3757210e5915c4f1e48e33705bce4369c02f9dd', ['Политехническая улица, д. 29а']],
-        'Proletarskaya' => ['99931fa4e4123657da8d08856c0edd39f2203854e8a2c72c1154ca87ed5b5794', ['проспект Обуховской Обороны, д. 114, корп. 1']],
-        'Prospekt_Bolshevikov' => ['f94acb2af9c461aaa39a57f4396eb08f4719542244bf4f8452207593bbcebdc7', ['улица Коллонтай, д. 20']],
-        'Prospekt_Prosveshcheniya' => ['9d35bf5ceddb86c68f873741ca80ff7ffda3db47509be04c98e2cb7e044f0850', ['проспект Энгельса, д. 140']],
-        'Prospekt_Slavy' => ['668fd4f21b93c0c6bbd17437a4545591b7e65ca4c1856ecb5fdd17501d2639ea', ['Бухарестская улица, д. 100, сооружение 1']],
-        'Prospekt_Veteranov' => ['ac0facfc913bdb875c2832a882768b4bc81becc7e370d36ee4d69c618078eed1', ['бульвар Новаторов, сооружение 2']],
-        'Pushkinskaya' => ['1778d4cf2e6741016ecc24b1cf09eb5ac1489b660b9505cf2bbf5ceb433016cd', ['Загородный проспект, д. 52а']],
-        'Putilovskaya' => ['8719a159e4369d91ebe9064bde73905c62128ffa622438d014c4442df1f46e61', ['улица Васи Алексеева, д. 1, корп. 2, стр. 1']],
-        'Rybatskoe' => ['ec68e6664395944998e5def8a240c01471b7cb95fe35cc2bbbef5176429f166d', ['Тепловозная улица, д. 31']],
-        'Sadovaya' => ['639726599ee2e7a7973bbc4cfc890f81aa27db4b502520b5c472ca2f3f2fd9ee', ['Сенная площадь, д. 7, сооружение 3']],
-        'Sennaya_ploshchad' => ['b1a1bcd3faafc04fe5c871dc4994dfb0251eac61e17ad8c5287d66539fa3b3fb', ['Сенная площадь, д. 2']],
-        'Shushary' => ['5b02bd26c1797a4b0c26add2678222e15c1f3985c3b936192e99637c48466bec', ['пос. Шушары, Софийская улица, д. 113, стр. 20']],
-        'Spasskaya' => ['ea7fb90d630a4ec163267d34d0486491a4384f5fc8aad7fdc5ad782970ba1af9', ['Сенная площадь, д. 2, стр. 2']],
-        'Sportivnaya' => ['64a2a29ff0f4a8df8f2b3c9362088a9e2f8c7f966e77780836f951fbaa943d66', ['проспект Добролюбова, сооружение 1', '1-я линия В. О., сооружение 58/1']],
-        'Staraya_Derevnya' => ['745673cf6a018b889a69c76aed1fbcf29b9b1642786d50f2b6a173d1a34ad8b8', ['Торфяная дорога, д. 4']],
-        'Tehnologicheskiy_institut' => ['8a8b79c9d311d371a17ed089ee32f822bae6e0bbfa4fdc733d5fb32d4eef48ca', ['Московский проспект, д. 28']],
-        'Udelnaya' => ['9ae386f53e6512976b654fc027f505b7c665ae931a228c9144decd858d354cd0', ['Елецкая улица, д. 15а']],
-        'Ulitsa_Dybenko' => ['adccf344cfe239e18d82db59212b552c87dc674fb2225c52570f050c54d59aad', ['улица Дыбенко, д. 26']],
-        'Vasileostrovskaya' => ['2c5c217323c790417f322008e2c5015f4bde76b8928b547c0b271b737390ff85', ['Средний проспект В. О., д. 32']],
-        'Vladimirskaya' => ['22d47059cfae97c6f0ec208edca5d63448b3a6396d8114dc48fa7f34eba2abe3', ['Большая Московская улица, д. 2/1']],
-        'Volkovskaya' => ['497f7bd68fd3f52e6c9acb87d6e910eff2a37c588499d45d56bc854dcc86ae02', ['Касимовская улица, д. 7']],
-        'Yugo-Zapadnaya' => ['259bc37cfadf9dbcfd27d5ca79d1580d636650061388e657af7271d5475cd481', ['улица Маршала Казакова, д. 18, стр. 1']],
-        'Zvenigorodskaya' => ['3bd2001bbd3c16ddb81daa310b18769bd51cdbbdd8dbec60f0a88a1d78079273', ['Звенигородская улица, д. 1, корп. 2']],
-        'Zvyozdnaya' => ['743e4154271a586e63580770e00060a7cad48de0e10c02f5a710135fab5b6caf', ['Звёздная улица, д. 3, корп. 1']],
+        'Admiralteyskaya' => ['abfccb9a1874cb8ac68f57480a8ae4033392ad8cfdedf8119611be6734a2041e', ['Малая Морская улица, д. 4/1']],
+        'Akademicheskaya' => ['b9ee97fff8f6fab79cd0a8717dea39697231785f22813d55771c4265c2a1e753', ['проспект Науки, д. 19, корп. 1']],
+        'Avtovo' => ['34eccf2ade27a8abfe80334549d43c386e748fc157e29325464bf525a8bfba2e', ['проспект Стачек, д. 90, корп. 2']],
+        'Buharestskaya' => ['2203506eacd3e9149b71b95d0cae7185a0a694f63122ae5ee3cce24a37fa99b9', ['Бухарестская улица, д. 30']],
+        'Chkalovskaya' => ['79790c5ff861344d8a66c0e5b5f89f3b2f817e7d25cfc5e170ffa9404dde963b', ['Большая Зеленина улица, д. 12']],
+        'Chyornaya_rechka' => ['7b0e374a72e3beac8cbc5be004d96fb28c9195996ea181be43ab6412038b75d8', ['улица Савушкина, д. 2']],
+        'Devyatkino' => ['73667ce68f800992cfb44cb0a580daf9bfaea0accee77b4ee156f12049e9f7a2', ['Мурино, Привокзальная площадь, д. 6']],
+        'Dostoevskaya' => ['c9f3fae298c86d6fb2ac745d9fea28f2c91580391bdbfe127f45a14ac9135938', ['Владимирский проспект, д. 21']],
+        'Dunayskaya' => ['c6a0cdfb0c9b9680ebc0467a927cd0db77ed155680c7f40b0918327498950b22', ['Бухарестская улица, д. 83, сооружение 1']],
+        'Elektrosila' => ['0dc5a2e4890eaf33485c236f5166a54efa5a8c0aa9c835676b1916c6a0707be7', ['Московский проспект, д. 141а']],
+        'Elizarovskaya' => ['2c63171c9ac639fa898fdaaaca5f0e990a3b23eff7b0ce4e9424ac7352b2a896', ['улица Бабушкина, д. 10']],
+        'Frunzenskaya' => ['ec1644c11495402697ffe77b003b6080136b14b55c617d8a33d807e353bbab94', ['Московский проспект, д. 71']],
+        'Gornyy_institut' => ['7eb31b53c49ea07b989f9f4d9fa5da5a6f39b83dfc8f8843c39f09ce9a79e23b', ['Большой проспект В. О., д. 66, стр. 1']],
+        'Gostinyy_dvor' => ['8e0a707ebf6921b9edeefde81c1449b06b792ee8737ee4ba0c6fb8536a17f6ec', ['Невский проспект, д. 35']],
+        'Grazhdanskiy_prospekt' => ['21143aa24b25944f812dac5c0d48a65dc39ed5fe99c12ada4e93cb1954cb7bd6', ['Гражданский проспект, д. 116, корп. 1']],
+        'Kirovskiy_zavod' => ['d11d60473d53441c44d28b9e235f9fafc1a2c0e44bfca67463eb64d4e6a2b1dc', ['проспект Стачек, д. 70']],
+        'Komendantskiy_prospekt' => ['8602c196e54b61df3eb64533f650613fef383bf9ef7a0ff12933222e3067f173', ['Комендантский проспект, д. 12, сооружение 1']],
+        'Kupchino' => ['13fff7f2cdc0e5ff49cbe4180d0d621ff48af384afe04d26bd2be23cc254e028', ['Витебский проспект, д. 108']],
+        'Ladozhskaya' => ['e860565c9cfc248e37ca60cb9916dbe7f130843cc00e6aa490d7abde031f2248', ['Заневский проспект, д. 69']],
+        'Leninskiy_prospekt' => ['a69145b93d72053389186cc5c04d357a1cce2dea28ea03f541c89964a9a8f5f4', ['бульвар Новаторов, сооружение 1']],
+        'Ligovskiy_prospekt' => ['3cadf60314eb91f288ab689a3f17c3f3ccdd2bcfd90bb14e38696a6dbe37cd94', ['Лиговский проспект, д. 88']],
+        'Lomonosovskaya' => ['6da0ae9b86493d1aaf1c9497113d96f8e130b5820e8fa1c54f709d99926a211e', ['улица Бабушкина, д. 69']],
+        'Mezhdunarodnaya' => ['62a503ed8ce921e778b81152b25581d7a4659863c1d7360cde842e3143106ed9', ['улица Белы Куна, д. 3']],
+        'Moskovskie_vorota' => ['b7bc18a49da869b4325f6c5c9a1a7b2d324a5921d1be241e7b1c86687baca44e', ['Московский проспект, д. 103']],
+        'Narvskaya' => ['ffb5481f589b46a710611394bada08fbbc20ce471f1ced9447dd9277fd059630', ['площадь Стачек, д. 2']],
+        'Nevskiy_prospekt' => ['d62d54deea36858416e9401f9f85f6ea4352b5b32b5cd335887740a509fd7fef', ['Невский проспект, сооружение 2', 'Невский проспект, д. 30']],
+        'Novocherkasskaya' => ['4631911ed6088d6b20d0ca51bba89eda7deff770920492529f10f2950ecdbbcd', ['Заневская площадь, сооружение 1']],
+        'Obuhovo' => ['75b1c7efd8109ce1bd6d9cb519386dee39bcc3f77fab00e4645fabe9f0dd6fdd', ['улица Грибакиных, д. 27']],
+        'Obvodnyy_kanal' => ['497c2ed34083f08859d41df58ae60984e81a08e809eec0558ff0868e0e153966', ['Лиговский проспект, д. 153']],
+        'Ozerki' => ['a3e58d904e033213c65ea1f91d1f878a9024d4443500a2c8bbeb5d2ef6d92573', ['Выборгское шоссе, д. 1']],
+        'Park_Pobedy' => ['7ee08b89c9ad49d510c6c71794f849e95fbe3f98f5cc2f296b2ee2103d116f0b', ['Московский проспект, д. 188']],
+        'Parnas' => ['724bb382ae116bf541cdbfb5a6a4977d970450b02015e8d514846a2bf03307f8', ['пос. Парголово, проспект Энгельса, д. 162']],
+        'Petrogradskaya' => ['4937178a20a9af57b5155eb0690b67f4ffe68d1917bd688fc6dc761db553a523', ['Каменноостровский проспект, д. 37']],
+        'Pionerskaya' => ['af705a01cd7f6b30f342780e556953b4d4ca419f93bd11d29065f19d073309bf', ['Коломяжский проспект, д. 24']],
+        'Ploshchad_Aleksandra_Nevskogo-1' => ['c6093fc9a0fbd20acd2b9deac688921ee717d474e85266e5c7d03ea62acc51c9', ['площадь Александра Невского, д. 2']],
+        'Ploshchad_Aleksandra_Nevskogo-2' => ['03778de2b50059f9b91fd9d5609af05f91d743c5a3e46d5c9747124ea87fa8c3', ['Чернорецкий переулок, д. 3']],
+        'Ploshchad_Lenina' => ['697e119e68657aa0958a2ac21250609fa40dba3c81a8371a677a6d0ca882723d', ['площадь Ленина, д. 6', 'Боткинская улица, д. 5']],
+        'Ploshchad_Muzhestva' => ['6c28629c59ec032137371792af86862d30bac4d3fb2c5eb08c08073abdcc4ee7', ['Политехническая улица, д. 17, корп. 1']],
+        'Ploshchad_Vosstaniya' => ['db7a18ed8a2a45677871d190b7b6845aae05506d2b832640bd3bbc9800533d16', ['площадь Восстания, д. 2', 'Невский проспект, д. 85']],
+        'Politehnicheskaya' => ['6dc2680a395e555e94ccea928832ab5fa656d8e8fec3d3028a6821e802864612', ['Политехническая улица, д. 29а']],
+        'Proletarskaya' => ['30dc3e70fe27d4f243e7ff448266289c96df14632493e26f1b99761ff7bc9450', ['проспект Обуховской Обороны, д. 114, корп. 1']],
+        'Prospekt_Bolshevikov' => ['723186b9130e231a1a3033f6eeae2a098216cd18992cee0e194fb4e94f1de693', ['улица Коллонтай, д. 20']],
+        'Prospekt_Prosveshcheniya' => ['9d8eef7eafd96ce93921c6696fdd8f5534fab4904ddc8e9ed15e72ce55c875f2', ['проспект Энгельса, д. 140']],
+        'Prospekt_Slavy' => ['61b554ad77954fdc3faacaa7f00e302c045a20b75d6bfba88aa38536d7dd4f34', ['Бухарестская улица, д. 100, сооружение 1']],
+        'Prospekt_Veteranov' => ['fb6f0c2fbff7b70de79361d5877a59373905db00a3741671ea00899c8db14ff8', ['бульвар Новаторов, сооружение 2']],
+        'Pushkinskaya' => ['894ef7fbb93f2b26b0868c7dc3f8e8bc713f178995cded296e8c38c9634e9b28', ['Загородный проспект, д. 52а']],
+        'Putilovskaya' => ['a54844d51034c9c0b1d05d985ce465a3e320faba8eaea19cc3ede3c3c7c7a86b', ['улица Васи Алексеева, д. 1, корп. 2, стр. 1']],
+        'Rybatskoe' => ['369f1252c85de2de04c8947c884d25abc89accd74032d2b3395e718c63baf3d6', ['Тепловозная улица, д. 31']],
+        'Sadovaya' => ['b2f3888f9588ac5440be5842a83107c3a9d8f19f9efed1f14d3ad1651e00af18', ['Сенная площадь, д. 7, сооружение 3']],
+        'Sennaya_ploshchad' => ['d41d7e1841b3572666601bd2a01d084ef91e26e551275a2733eaa75a08749275', ['Сенная площадь, д. 2']],
+        'Shushary' => ['9f343c7b2d5f1180e96adcbfe06be9def20f741cb9efc91b6206ac6061b2fbbf', ['пос. Шушары, Софийская улица, д. 113, стр. 20']],
+        'Spasskaya' => ['16c201efab569a6372097b7c48a6e1cd015935be4ebde36b852685fbd159ee97', ['Сенная площадь, д. 2, стр. 2']],
+        'Sportivnaya' => ['1f543ab7483b9217cdaf74cdc0a95825f9f6f184c90a642bbeb2ce8ba764cde3', ['проспект Добролюбова, сооружение 1', '1-я линия В. О., сооружение 58/1']],
+        'Staraya_Derevnya' => ['15a758fbc8c6942f1da5f3c311aa9fc2420fc4ed62664dae3e576c173bf1208d', ['Торфяная дорога, д. 4']],
+        'Tehnologicheskiy_institut' => ['41f5d43ea76931bb5948ebeab4e24e77ad0433db6c5a4eadc47c5d38097bbbe6', ['Московский проспект, д. 28']],
+        'Udelnaya' => ['a345146e0e194365bb9b3c04d74a9057768e77f7ed4199eb762638505d35501f', ['Елецкая улица, д. 15а']],
+        'Ulitsa_Dybenko' => ['713f8b683f7702e79ad76dd9c2a38158fecf5572e5d72d5a51f15581ca092e46', ['улица Дыбенко, д. 26']],
+        'Vasileostrovskaya' => ['512180e87ad8912fea665b1cf0d61fe0f7e63b34e765748bb64245da3830b73e', ['Средний проспект В. О., д. 32']],
+        'Vladimirskaya' => ['153cdaa32807131a36dd3eacb3669491e8c4a282725de36d683596b9e4f06f17', ['Большая Московская улица, д. 2/1']],
+        'Volkovskaya' => ['61720e6830bca2e68beefe942f61bcbf382e8f93233b3fe111526d97e47b26ea', ['Касимовская улица, д. 7']],
+        'Yugo-Zapadnaya' => ['fdae75e4586fa98d80018a4797ab5315a1bff05b22282b63a49a39ecb3acb1ed', ['улица Маршала Казакова, д. 18, стр. 1']],
+        'Zvenigorodskaya' => ['0244d67f2d0da71fba2a7391b61b44430c6a89f067494dac863181c21e8a9b98', ['Звенигородская улица, д. 1, корп. 2']],
+        'Zvyozdnaya' => ['41a01504dd85dac542418f954f03de49294ad0918b95b05cf171ca1a19128870', ['Звёздная улица, д. 3, корп. 1']],
     ];
     $guide = $stationVisitGuides[$currentSlug] ?? null;
     if ($guide !== null && hash('sha256', $pageText) === $guide[0]) {
@@ -1704,7 +1704,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
     });
     </script>
     
-    <link rel="stylesheet" href="/css/shared-layout.css?v=de1e54d9e731">
+    <link rel="stylesheet" href="/css/shared-layout.css?v=8a5181157447">
     <style>
         @media (max-width: <?= $phoneHeroMobileMaxWidth ?>px) {
             .container { padding: 0 20px; }
@@ -2243,6 +2243,8 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         .video-loop-edge img { display: block; width: 100%; height: 100%; object-fit: contain; }
         .vslide video::-webkit-media-controls-overlay-play-button { display: none; }
         .video-start { position: absolute; inset: 0; z-index: 1; display: block; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+        .vslide video:not([controls]) + .video-start:not([hidden])::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border: 2px solid rgba(255,255,255,.9); border-radius: 50%; background: rgba(0,0,0,.62); box-shadow: 0 4px 16px rgba(0,0,0,.28); pointer-events: none; }
+        .vslide video:not([controls]) + .video-start:not([hidden])::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-38%, -50%); border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 18px solid #fff; pointer-events: none; }
         .video-start[hidden] { display: none; }
         .video-start:focus-visible, .vslide video:focus-visible { outline: 3px solid var(--red); outline-offset: -5px; }
         .vslider-controls { z-index: 3; position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
@@ -4221,7 +4223,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <i aria-hidden="true" class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer" id="home-faq-answer-2">
-                    <p>Два варианта: 1) По фото в WhatsApp/Telegram или любой другой месенджер — предварительная цена за 5 минут. 
+                    <p>Два варианта: 1) По фото в WhatsApp/Telegram или любой другой мессенджер — предварительная цена за 5 минут. 
                     2) Бесплатный выезд оценщика — точная цена на месте. Осмотр занимает 15-20 минут.</p>
                 </div>
             </div>
@@ -4241,7 +4243,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <i aria-hidden="true" class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer" id="home-faq-answer-4">
-                    <p>Минимальный набор: паспорт продавца, ПТС, СТС. Если собственник не один — 
+                    <p>Обычно для оформления нужны паспорт продавца, ПТС и СТС. Если одного из документов нет, сообщите об этом заранее — уточним порядок оформления. Если собственник не один — 
                     нужны паспорта всех собственников или доверенность. Если авто в браке — согласие супруга.</p>
                 </div>
             </div>
@@ -4349,7 +4351,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                         </div>
                         <div class="contact-text">
                             <strong><a class="contact-link" href="tel:+7<?= substr(SITE_PHONE, 1) ?>"><?= SITE_PHONE_FORMATTED ?></a></strong>
-                            <span style="color: var(--gray);">Бесплатно по России</span>
+                            <span style="color: var(--gray);">На связи 24/7</span>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -4511,7 +4513,7 @@ $allStations = $seoData;
             <div>
                 <h2 class="footer-title">Контакты</h2>
                 <a href="tel:+7<?= substr(SITE_PHONE, 1) ?>" class="footer-phone" rel="nofollow"><?= SITE_PHONE_FORMATTED ?></a>
-                <p style="color: #a0aec0; margin-bottom: 10px;">Бесплатно по РФ</p>
+                <p style="color: #a0aec0; margin-bottom: 10px;">На связи 24/7</p>
                 
                 <p style="color: #a0aec0; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px;">
                     <i aria-hidden="true" class="fas fa-envelope" style="color: var(--red); margin-top: 3px;"></i>
@@ -4559,7 +4561,7 @@ $allStations = $seoData;
                     <h3 style="color: white; margin-bottom: 15px; font-size: 1.3rem;">Срочный выкуп авто в Санкт-Петербурге и Ленинградской области</h3>
                     <p>Компания «Автокай» — это профессиональный и быстрый выкуп автомобилей в Санкт-Петербурге и Ленинградской области. Мы работаем 24/7 без выходных и праздников. Наша специализация — срочный выкуп авто в любом состоянии: битые, кредитные, не на ходу, с пробегом, после ДТП, арестованные, с запретом на регистрацию, коммерческий транспорт и китайские автомобили.</p>
                     <p>Почему выбирают именно нас? Во-первых, мы предлагаем до 95% рыночной стоимости автомобиля. Во-вторых, деньги вы получаете в день сделки — наличными или переводом на карту. В-третьих, мы бесплатно вызываем эвакуатор, если ваше авто не на ходу, и самостоятельно снимаем его с учета в ГИБДД. Вам не нужно посещать ведомства — мы всё делаем сами.</p>
-                    <p>Мы ценим ваше время: оценка по фото занимает всего 5 минут, выезд оценщика — 30–40 минут в любую точку СПб и ЛО. Оформление договора купли-продажи происходит на месте. Никаких скрытых комиссий и дополнительных платежей. Вы получаете ровно ту сумму, которую назвали при оценке.</p>
+                    <p>Мы ценим ваше время: оценка по фото занимает всего 5 минут, выезд оценщика — 30–40 минут в любую точку СПб и ЛО. Оформление договора купли-продажи происходит на месте. Никаких скрытых комиссий и дополнительных платежей. Вы получаете сумму, согласованную по итогам оценки.</p>
                     <p>С нами сотрудничают частные лица, автопарки, таксопарки, лизинговые компании. Мы выкупаем как отечественные, так и импортные автомобили любых марок и годов выпуска. Работаем с залоговыми авто и кредитными обязательствами — сами погашаем остаток кредита в банке, остаток отдаем вам.</p>
                     <p>«Автокай» — это прозрачность, честность и скорость. Оставьте заявку на сайте или позвоните по номеру <a class="contact-link" href="tel:+7<?= substr(SITE_PHONE, 1) ?>"><?= SITE_PHONE_FORMATTED ?></a>, чтобы получить бесплатную оценку вашего автомобиля прямо сейчас!</p>
                     <?php endif; ?>

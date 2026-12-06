@@ -710,7 +710,7 @@
         
         .benefits-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 30px;
         }
         
@@ -889,6 +889,11 @@
         
         .step-item p {
             color: var(--gray);
+        }
+        .step-item p a {
+            color: var(--red);
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
         
         /* ===== ВЫКУПАЕМ ЛЮБЫЕ АВТО ===== */
@@ -1368,15 +1373,21 @@
         }
         
         .seo-content {
-            max-height: 100px;
+            max-height: none;
             overflow: hidden;
             transition: max-height 0.5s ease;
             position: relative;
         }
         
-        /* The phone link follows the preview in the last paragraph. */
-        .seo-content:not(.expanded) p:last-child .contact-link {
-            visibility: hidden;
+        .seo-content:not(.expanded) > p:not(:first-of-type) {
+            display: none;
+        }
+        .seo-content:not(.expanded) > p:first-of-type {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            margin-bottom: 0;
         }
 
         .seo-content.expanded {
