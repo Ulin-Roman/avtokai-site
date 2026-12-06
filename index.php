@@ -1704,7 +1704,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
     });
     </script>
     
-    <link rel="stylesheet" href="/css/shared-layout.css?v=8a5181157447">
+    <link rel="stylesheet" href="/css/shared-layout.css?v=75bb1d2f5136">
     <style>
         @media (max-width: <?= $phoneHeroMobileMaxWidth ?>px) {
             .container { padding: 0 20px; }
@@ -4117,7 +4117,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                 <div class="step-number"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M41 23c0 8.3-7.6 15-17 15h-5l-10 6 3-10c-3.2-2.7-5-6.7-5-11 0-8.3 7.6-15 17-15s17 6.7 17 15Z"/><circle cx="17" cy="23" r="1.7" fill="currentColor" stroke="none"/><circle cx="24" cy="23" r="1.7" fill="currentColor" stroke="none"/><circle cx="31" cy="23" r="1.7" fill="currentColor" stroke="none"/></svg></div>
                 <h3>Оставьте заявку</h3>
                 <?php if ($isHomeHero): ?>
-                <p>Позвоните или заполните форму на сайте. Если сроки важны, узнайте, как проходит <a href="/srochnyj-vykup-avto/">срочный выкуп</a>.</p>
+                <p>Позвоните или заполните форму на сайте.</p>
                 <?php else: ?>
                 <p>Позвоните или заполните форму на сайте</p>
                 <?php endif; ?>
@@ -4126,7 +4126,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                 <div class="step-number"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 42H9a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v11M12 11h18v7H12zM13 25h1m7 0h1m-9 6h1m7 0h1m-9 6h1"/><circle cx="34" cy="34" r="10"/><path d="m29 34 3 3 6-7"/></svg></div>
                 <h3>Бесплатная оценка</h3>
                 <?php if ($isHomeHero): ?>
-                <p>Пришлем цену за 5 минут по фото или на осмотре. Узнайте, <a href="/vykup-avto/">от чего зависит оценка авто</a>.</p>
+                <p>Пришлем цену за 5 минут по фото или на осмотре.</p>
                 <?php else: ?>
                 <p>Пришлем цену за 5 минут по фото или на осмотре</p>
                 <?php endif; ?>
@@ -4135,7 +4135,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                 <div class="step-number"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 21 5-12h19l5 12M6 21h23M6 21v13h12M10 34v5M10 27h5"/><circle cx="30" cy="29" r="9"/><path d="m37 36 7 7" stroke-width="4"/></svg></div>
                 <h3>Осмотр авто</h3>
                 <?php if ($isHomeHero): ?>
-                <p><a href="/avtovykup-v-spb/">Выезд оценщика по СПб и Ленобласти</a></p>
+                <p>Выезд оценщика по СПб и Ленобласти</p>
                 <?php else: ?>
                 <p>Выезд эксперта в любую точку СПб и ЛО</p>
                 <?php endif; ?>
@@ -4144,7 +4144,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                 <div class="step-number"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="15" width="32" height="25" rx="2"/><path d="M11 10h30v24M16 5h30v24M17 34V21h6a4 4 0 0 1 0 8h-6m-3 2h11"/></svg></div>
                 <h3>Получите деньги</h3>
                 <?php if ($isHomeHero): ?>
-                <p>Наличные или перевод, договор, снятие с учета. <a href="/prodat-avto/">Как оформить продажу автомобиля</a>.</p>
+                <p>Наличные или перевод, договор, снятие с учета.</p>
                 <?php else: ?>
                 <p>Наличные или перевод, договор, снятие с учета</p>
                 <?php endif; ?>
