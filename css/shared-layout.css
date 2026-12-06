@@ -890,11 +890,6 @@
         .step-item p {
             color: var(--gray);
         }
-        .step-item p a {
-            color: var(--red);
-            text-decoration: underline;
-            text-underline-offset: 2px;
-        }
         
         /* ===== ВЫКУПАЕМ ЛЮБЫЕ АВТО ===== */
         .specialization {
