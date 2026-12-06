@@ -1587,11 +1587,11 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                                 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
         }
         body { font-family: var(--font-system); font-weight: 400; }
-        h1, h2, h3, h4, h5, h6, .logo-text, .section-title, .btn, .nav-link,
+        h1, h2, h3, h4, h5, h6, .section-title, .btn, .nav-link,
         .header-phone, .footer-title, .hero-stat-number, .step-number {
             font-weight: 700; font-family: var(--font-system-bold);
         }
-        .hero h1, .logo-text { font-weight: 800; }
+        .hero h1 { font-weight: 800; }
     </style>
     
 
@@ -1704,1612 +1704,8 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
     });
     </script>
     
+    <link rel="stylesheet" href="/css/shared-layout.css?v=de1e54d9e731">
     <style>
-        /* ===== ОСНОВНЫЕ СТИЛИ ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html, body {
-            width: 100%;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-        
-        body {
-            font-family: 'Montserrat', sans-serif;
-            line-height: 1.6;
-            color: #1a1a1a;
-            background: white;
-        }
-        
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 0 25px;
-            width: 100%;
-        }
-        
-        :root {
-            --red: #e53e3e;
-            --red-dark: #c53030;
-            --button-red-bg: linear-gradient(180deg, #f05a56 0%, #e34344 22%, #ce2934 65%, #b91f2d 100%);
-            --button-red-hover: linear-gradient(180deg, #fa7068 0%, #ed4e4e 22%, #d6323d 65%, #c22432 100%);
-            --button-red-shadow: 0 7px 18px rgba(154,24,36,.28), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(105,12,24,.22);
-            --dark: #1a1a1a;
-            --gray: #5b6471;
-            --light: #f7fafc;
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-        
-        @keyframes modalSlideIn {
-            from { opacity: 0; transform: translateY(-50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        
-        @keyframes slideInRight {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-align: center;
-            line-height: 1.4;
-            min-height: 58px;
-            padding: 16px 36px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            border: 2px solid transparent;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            letter-spacing: 0.5px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .btn-primary,
-        .btn-secondary {
-            background: var(--button-red-bg);
-            color: white;
-            border: 1px solid #c62b35;
-            border-radius: 999px;
-            box-shadow: var(--button-red-shadow);
-            transition: transform .16s ease, box-shadow .2s ease, background .2s ease;
-        }
-
-        .btn-primary:focus-visible,
-        .btn-secondary:focus-visible,
-        .seo-toggle:focus-visible {
-            outline: 3px solid var(--red); outline-offset: 4px;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .btn-primary:hover,
-            .btn-secondary:hover {
-                background: var(--button-red-hover);
-                transform: translateY(-2px);
-                box-shadow: 0 10px 22px rgba(154,24,36,.32), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(105,12,24,.18);
-            }
-        }
-
-        .btn-primary:active,
-        .btn-secondary:active {
-            transform: translateY(1px);
-            box-shadow: 0 3px 8px rgba(154,24,36,.22), inset 0 2px 4px rgba(105,12,24,.24);
-        }
-
-        .btn-primary:disabled,
-        .btn-primary.disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            pointer-events: none;
-            transform: none !important;
-            box-shadow: none !important;
-            background: #aaa !important;
-            border-color: #aaa;
-        }
-        
-        .btn-block {
-            width: 100%;
-        }
-
-        .section-cta { display: flex; justify-content: center; margin-top: 36px; }
-        .section-cta .btn { min-width: 220px; max-width: 100%; }
-        @media (max-width: 768px) {
-            .section-cta { margin-top: 28px; }
-        }
-        
-        /* ===== ХЕДЕР ===== */
-        .header {
-            background: rgba(26, 26, 26, 0.95);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: 15px 0;
-            border-bottom: 3px solid var(--red);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-            transition: all 0.3s ease;
-        }
-        
-        .header.scrolled {
-            padding: 10px 0;
-            background: rgba(26, 26, 26, 0.98);
-        }
-        
-        .header-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        
-        .logo-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            font: inherit;
-            cursor: pointer;
-        }
-        .logo-wrapper:focus-visible {
-            outline: 2px solid var(--red);
-            outline-offset: 5px;
-        }
-        
-        .logo-img {
-            display: block;
-            width: 196px;
-            height: 50px;
-            object-fit: cover;
-            object-position: center 45%;
-        }
-        .header-brand { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-        
-        .burger-menu {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 30px;
-            height: 21px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            z-index: 1001;
-        }
-        
-        .burger-line {
-            width: 100%;
-            height: 3px;
-            background: white;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-        
-        .burger-menu.active .burger-line:nth-child(1) {
-            transform: translateY(9px) rotate(45deg);
-        }
-        
-        .burger-menu.active .burger-line:nth-child(2) {
-            opacity: 0;
-        }
-        
-        .burger-menu.active .burger-line:nth-child(3) {
-            transform: translateY(-9px) rotate(-45deg);
-        }
-        
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-        }
-        
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-        
-        .nav-link {
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        
-        .nav-link:after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--red);
-            transition: width 0.3s ease;
-        }
-        
-        .nav-link:hover {
-            color: var(--red);
-        }
-        
-        .nav-link:hover:after {
-            width: 100%;
-        }
-        
-        .header-phone-block {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-        }
-        
-        .header-phone {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: white;
-            text-decoration: none;
-            letter-spacing: 1px;
-            transition: color 0.3s ease, transform 0.3s ease;
-        }
-        
-        .header-phone:hover {
-            color: var(--red);
-            transform: scale(1.05);
-        }
-        
-        .header-callback {
-            flex-shrink: 0;
-            min-height: 44px;
-            padding: 10px 18px;
-            font-size: .82rem;
-            letter-spacing: 0;
-            white-space: nowrap;
-        }
-        .header-callback i { font-size: .9rem; }
-        
-        .header-messengers { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-        .header-messenger {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 38px; height: 44px; flex-shrink: 0; border-radius: 10px;
-            color: white; text-decoration: none; transition: transform .2s ease;
-        }
-        .header-messenger i {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 34px; height: 34px; border-radius: 50%; font-size: 22px;
-        }
-        .header-messenger svg { display: block; width: 34px; height: 34px; flex-shrink: 0; }
-        .header-messenger--whatsapp i { background: #25d366; font-size: 25px; }
-        .header-messenger img { display: block; width: 34px; height: 34px; object-fit: contain; border-radius: 9px; }
-        .header-messenger:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-        @media (hover: hover) and (pointer: fine) {
-            .header-messenger:hover { transform: translateY(-2px); }
-        }
-        @media (max-width: 1280px) {
-            .header-messengers { width: 100%; justify-content: flex-start; gap: 12px; }
-            .header-messenger { width: 44px; height: 44px; }
-            .header-messenger i, .header-messenger img, .header-messenger svg { width: 40px; height: 40px; }
-            .header-messenger i { font-size: 25px; }
-            .header-messenger--whatsapp i { font-size: 29px; }
-            .header-messenger img { border-radius: 11px; }
-        }
-
-        /* ===== ГЕРОЙ ===== */
-        .hero {
-            padding: 180px 0 100px;
-            position: relative;
-            color: white;
-            overflow: hidden;
-        }
-        
-        .hero-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('/hero-car.jpg?v=fa086346');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            filter: blur(8px) brightness(0.6);
-            transform: scale(1.1);
-            z-index: 1;
-            background-color: #5d2626;
-            background-blend-mode: overlay;
-        }
-        
-        .hero .container {
-            position: relative;
-            z-index: 2;
-        }
-        
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .hero-content h1 {
-            font-size: 3.2rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-        }
-        
-        .hero-highlight {
-            color: var(--red);
-            position: relative;
-            display: inline-block;
-        }
-        
-        .hero-highlight:after {
-            content: '';
-            position: absolute;
-            bottom: 5px;
-            left: 0;
-            width: 100%;
-            height: 8px;
-            background: rgba(229,62,62,0.3);
-            z-index: -1;
-        }
-        
-        .hero-subtitle {
-            font-size: 1.3rem;
-            color: #e2e8f0;
-            margin-bottom: 30px;
-        }
-        
-        .hero-features {
-            display: flex;
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-        
-        .hero-feature {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .hero-feature i {
-            color: var(--red);
-            font-size: 1.3rem;
-            animation: pulse 2s infinite;
-        }
-        
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-        }
-        
-        .hero-stats {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(12px, 3vw, 30px);
-            margin-top: 50px;
-        }
-        
-        .hero-stat-item {
-            text-align: center;
-        }
-        
-        .hero-stat-number {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--red);
-        }
-        
-        .hero-stat-label {
-            font-size: 0.9rem;
-            color: var(--gray);
-        }
-        
-        @media (min-width: 769px) {
-            .hero-stats {
-                grid-template-columns: repeat(3, max-content);
-                justify-content: start;
-                gap: 30px;
-            }
-        }
-
-        /* ===== ФОРМА ===== */
-        .form-card {
-            background: white;
-            padding: 40px 30px;
-            border-radius: 30px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-        
-        .form-title {
-            color: var(--dark);
-            margin-bottom: 25px;
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-        
-        .form-title i {
-            color: var(--red);
-            margin-right: 10px;
-            animation: pulse 2s infinite;
-        }
-        
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 15px;
-        }
-        
-        .form-group {
-            position: relative;
-            min-width: 0;
-            margin-bottom: 5px;
-        }
-        
-        .form-group input,
-        .form-group select,
-        .form-group .condition-select-trigger {
-            display: block;
-            width: 100%;
-            min-width: 0;
-            min-height: 56px;
-            padding: 14px 16px 14px 46px;
-            border: 2px solid #edf2f7;
-            border-radius: 15px;
-            font: inherit;
-            font-size: 1rem;
-            line-height: 1.4;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-            background: #f8fafc;
-        }
-
-        .form-group select,
-        .form-group .condition-select-trigger {
-            appearance: none;
-            padding-left: 16px;
-            padding-right: 36px;
-            color: var(--dark);
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23718096' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 14px center;
-        }
-        
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group .condition-select-trigger:focus,
-        .form-group .condition-select-trigger[aria-expanded="true"] {
-            border-color: var(--red);
-            outline: none;
-            box-shadow: 0 0 0 4px rgba(229,62,62,0.1);
-            background-color: white;
-        }
-        
-        .form-group i {
-            position: absolute;
-            pointer-events: none;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--red);
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-        }
-        
-        .form-group select[hidden] { display: none; }
-        .condition-select { min-width: 0; }
-        .condition-select-trigger { text-align: left; cursor: pointer; }
-        .condition-select-options {
-            position: fixed; z-index: 1100; margin: 0; padding: 6px;
-            max-width: calc(100vw - 16px); max-height: 280px; overflow-y: auto;
-            border: 1px solid #edf2f7; border-radius: 15px;
-            background: white; color: var(--dark);
-            box-shadow: 0 10px 30px rgba(26,26,26,.18);
-            overscroll-behavior: contain; scrollbar-width: thin;
-        }
-        .condition-select-options[hidden] { display: none; }
-        .condition-select-option {
-            position: relative; display: flex; align-items: center;
-            min-height: 44px; padding: 10px 34px 10px 12px; border-radius: 10px;
-            font: inherit; font-size: 1rem; line-height: 1.4;
-            cursor: pointer; user-select: none; overflow-wrap: anywhere;
-        }
-        .condition-select-option[aria-selected="true"] {
-            background: #fff5f5; color: var(--red-dark); font-weight: 600;
-        }
-        .condition-select-option[aria-selected="true"]::after {
-            content: ''; position: absolute; right: 14px; top: 50%;
-            width: 6px; height: 11px; border: solid currentColor; border-width: 0 2px 2px 0;
-            transform: translateY(-65%) rotate(45deg);
-        }
-        .condition-select-option.is-active { background: var(--red); color: white; }
-
-        .form-group input:focus + i,
-        .form-group select:focus + i {
-            transform: translateY(-50%) scale(1.1);
-            color: var(--red-dark);
-        }
-        
-        .photo-upload-group {
-            grid-column: 1 / -1;
-        }
-        
-        .photo-upload-area {
-            background: linear-gradient(135deg, #fff5f5, #fff);
-            border: 3px dashed var(--red);
-            border-radius: 20px;
-            padding: 25px 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin: 10px 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .photo-upload-area:hover {
-            background: #ffe6e6;
-            border-color: var(--red-dark);
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 10px 30px rgba(229,62,62,0.2);
-        }
-        
-        .photo-upload-area span {
-            font-size: 1rem;
-            color: var(--dark);
-            font-weight: 600;
-        }
-        
-        .photo-hint {
-            font-size: 0.8rem;
-            color: var(--gray);
-            margin-top: 8px;
-        }
-        
-        .photo-counter {
-            display: inline-block;
-            background: var(--red);
-            color: white;
-            padding: 2px 8px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-left: 10px;
-        }
-        
-        .photo-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-            gap: 10px;
-            margin-top: 15px;
-        }
-        
-        .photo-thumb {
-            position: relative;
-            aspect-ratio: 1;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 2px solid #edf2f7;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            animation: fadeIn 0.3s;
-        }
-        
-        .photo-thumb:hover {
-            transform: scale(1.05);
-            border-color: var(--red);
-            box-shadow: 0 5px 15px rgba(229,62,62,0.3);
-        }
-        
-        .photo-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-        
-        .photo-thumb:hover img {
-            transform: scale(1.1);
-        }
-        
-        .remove-photo-small {
-            padding: 0;
-            line-height: 1;
-            z-index: 1;
-            position: absolute;
-            top: 5px;
-            right: 5px;
-            width: 24px;
-            height: 24px;
-            background: rgba(229,62,62,0.9);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 12px;
-            opacity: 0;
-            transition: all 0.3s ease;
-        }
-        
-        .remove-photo-small svg {
-            display: block; width: 14px; height: 14px; flex-shrink: 0; pointer-events: none;
-        }
-        .remove-photo-small:focus-visible { outline: 2px solid white; outline-offset: 2px; }
-
-        .photo-thumb:hover .remove-photo-small,
-        .photo-thumb:focus-within .remove-photo-small {
-            opacity: 1;
-        }
-
-        @media (hover: none), (pointer: coarse) {
-            .photo-thumb .remove-photo-small {
-                opacity: 1;
-                width: 36px;
-                height: 36px;
-            }
-        }
-        
-        .remove-photo-small:hover {
-            transform: scale(1.1);
-            background: var(--red-dark);
-        }
-        
-        /* ===== СЕКЦИИ ===== */
-        .section {
-            padding: 90px 0;
-        }
-        
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 800;
-            text-align: center;
-            margin-bottom: 20px;
-            position: relative;
-        }
-        
-        .section-title span {
-            color: var(--red);
-        }
-        
-        .section-subtitle {
-            text-align: center;
-            font-size: 1.2rem;
-            color: var(--gray);
-            max-width: 700px;
-            margin: 0 auto 60px;
-        }
-        
-        /* ===== ПРЕИМУЩЕСТВА ===== */
-        .benefits {
-            background: white;
-        }
-        
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
-        }
-        
-        .benefit-card {
-            background: white;
-            padding: 40px 25px;
-            border-radius: 25px;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
-            border: 1px solid #edf2f7;
-        }
-        
-        .benefit-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 25px 50px rgba(229,62,62,0.15);
-            border-color: var(--red);
-        }
-        
-        .benefit-icon {
-            width: 90px;
-            height: 90px;
-            background: linear-gradient(135deg, rgba(229,62,62,0.1), rgba(255,140,66,0.1));
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-            transition: all 0.3s ease;
-        }
-        
-        .benefit-card:hover .benefit-icon {
-            transform: scale(1.1) rotate(5deg);
-            background: var(--red);
-        }
-        
-        .benefit-card:hover .benefit-icon i {
-            color: white;
-        }
-        
-        .benefit-icon i {
-            font-size: 2.8rem;
-            color: var(--red);
-            transition: all 0.3s ease;
-        }
-        
-        .benefit-icon .benefit-tow-icon {
-            width: 60px; height: 48px; color: var(--red); transition: color 0.3s ease;
-        }
-        .benefit-card:hover .benefit-tow-icon { color: white; }
-
-        .benefit-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            font-weight: 700;
-            transition: all 0.3s ease;
-        }
-        
-        .benefit-card:hover h3 {
-            color: var(--red);
-        }
-        
-        .benefit-card p {
-            color: var(--gray);
-            font-size: 0.95rem;
-        }
-        
-        /* ===== КЕЙСЫ ===== */
-        .cases { background: #f3f6fa; }
-        .cases-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 25px;
-        }
-        .case-card {
-            display: flex; flex-direction: column; min-width: 0;
-            background: white; border-radius: 20px; overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,.05);
-            transition: transform .3s ease, box-shadow .3s ease;
-        }
-        .case-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 16px 36px rgba(0,0,0,.1);
-        }
-        .case-image { height: 200px; overflow: hidden; position: relative; flex: none; }
-        .case-image:after {
-            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
-            transition: left .5s ease; pointer-events: none;
-        }
-        .case-card:hover .case-image:after { left: 100%; }
-        .case-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-        .case-card:hover .case-image img { transform: scale(1.05); }
-        .case-info { display: flex; flex-direction: column; flex: 1; padding: 22px; }
-        .case-title, .case-price { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
-        .case-title { margin-bottom: 5px; }
-        .case-desc { color: var(--gray); font-size: .9rem; margin-bottom: 14px; }
-        .case-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
-        .case-price { color: #111; white-space: nowrap; }
-        .case-time { display: inline-flex; align-items: center; gap: 8px; color: var(--gray); font-size: .95rem; white-space: nowrap; }
-        .case-time i { color: var(--red); font-size: 1.1rem; }
-        .case-cta {
-            display: flex; width: 100%; min-height: 50px; margin-top: auto; padding: 12px 18px;
-            gap: 10px; font-size: .95rem; line-height: 1.3; letter-spacing: 0;
-        }
-        .case-cta > .fa-calculator { flex: none; font-size: 1.05rem; }
-        .case-cta > .fa-chevron-right { flex: none; margin-left: auto; font-size: .8rem; }
-        @media (prefers-reduced-motion: reduce) {
-            .case-card, .case-image img, .case-image:after { transition: none; }
-            .case-card:hover, .case-card:hover .case-image img { transform: none; }
-        }
-
-        /* ===== ЭТАПЫ ===== */
-        .steps {
-            background: white;
-        }
-        
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
-            position: relative;
-        }
-        
-        .steps-grid:before {
-            content: '';
-            position: absolute;
-            top: 50px;
-            left: 100px;
-            right: 100px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--red), transparent);
-            z-index: 1;
-        }
-        
-        .step-item {
-            text-align: center;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .step-number {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--red), var(--red-dark));
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            font-weight: 800;
-            margin: 0 auto 25px;
-            border: 5px solid white;
-            box-shadow: 0 10px 30px rgba(229,62,62,0.3);
-            transition: all 0.3s ease;
-        }
-        
-        #steps .step-number > svg { display: block; width: 40px; height: 40px; flex-shrink: 0; }
-
-        .step-item:hover .step-number {
-            transform: scale(1.1) rotate(360deg);
-            box-shadow: 0 15px 40px rgba(229,62,62,0.5);
-        }
-        
-        .step-item h3 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-            transition: all 0.3s ease;
-        }
-        
-        .step-item:hover h3 {
-            color: var(--red);
-            transform: scale(1.05);
-        }
-        
-        .step-item p {
-            color: var(--gray);
-        }
-        
-        /* ===== ВЫКУПАЕМ ЛЮБЫЕ АВТО ===== */
-        .specialization {
-            background: linear-gradient(135deg, #f8f9fa, #edf2f7);
-        }
-        
-        .special-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 25px;
-        }
-        
-        .special-card {
-            background: white;
-            padding: 30px 20px;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-        }
-        
-        .special-card:hover {
-            border-color: var(--red);
-            transform: translateY(-10px) scale(1.05);
-            box-shadow: 0 15px 35px rgba(229,62,62,0.15);
-        }
-        
-        .special-card i {
-            font-size: 2.5rem;
-            color: var(--red);
-            margin-bottom: 15px;
-            transition: all 0.3s ease;
-        }
-        
-        .special-card:hover i {
-            transform: scale(1.2);
-        }
-        
-        .special-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
-        
-        .special-card p {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-        
-        /* ===== ОТЗЫВЫ ===== */
-        .reviews {
-            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
-            color: white;
-        }
-        .reviews .section-title,
-        .reviews .section-subtitle { color: white; }
-
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            grid-auto-rows: 1fr;
-            gap: 25px;
-        }
-        .review-card {
-            min-width: 0;
-            padding: 24px;
-            background: #0a0a0a;
-            border-radius: 16px;
-            color: #dedede;
-            box-shadow: 0 10px 30px rgba(0,0,0,.08);
-            overflow-wrap: anywhere;
-        }
-        .review-author {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 16px;
-        }
-        .review-avatar {
-            --review-avatar-size: 60px;
-            position: relative;
-            display: block;
-            flex: 0 0 var(--review-avatar-size);
-            width: var(--review-avatar-size);
-            height: var(--review-avatar-size);
-            border-radius: 50%;
-            overflow: hidden;
-        }
-        .review-avatar img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .review-author-info { min-width: 0; }
-        .review-author-info h3 {
-            margin: 0 0 2px;
-            color: #e4e4e4;
-            font-size: 1.35rem;
-            font-weight: 700;
-            line-height: 1.25;
-        }
-        .review-author-info p {
-            margin: 0;
-            color: #929292;
-            font-size: 1rem;
-            line-height: 1.4;
-        }
-        .review-rating {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 4px 12px;
-            margin-bottom: 6px;
-            line-height: 1.4;
-        }
-        .review-stars { color: #ffbc32; font-size: 1.5rem; letter-spacing: 2px; white-space: nowrap; }
-        .review-status, .review-service { color: #929292; font-size: 1.1rem; }
-        .review-service { margin: 0 0 10px; line-height: 1.4; }
-        .review-text { margin: 0; font-size: 1.2rem; line-height: 1.5; font-style: normal; }
-        #screenshots { scroll-margin-top: calc(var(--header-height, 80px) + 24px); }
-        @media (max-width: 768px) {
-            .reviews-grid { grid-auto-rows: auto; gap: 20px; }
-            .review-card { padding: 20px; }
-            .review-avatar { --review-avatar-size: 56px; }
-            .review-author-info h3 { font-size: 1.2rem; }
-            .review-author-info p { font-size: .9rem; }
-            .review-status, .review-service { font-size: 1rem; }
-            .review-text { font-size: 1.05rem; }
-        }
-
-        /* ===== FAQ ===== */
-        .faq {
-            background: linear-gradient(135deg, #f8f9fa, #edf2f7);
-        }
-        
-        .faq-grid {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        
-        .faq-item {
-            background: white;
-            border-radius: 20px;
-            margin-bottom: 20px;
-            padding: 25px 30px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
-            border: 1px solid #edf2f7;
-            transition: all 0.3s ease;
-        }
-        
-        .faq-item:hover {
-            box-shadow: 0 10px 30px rgba(229,62,62,0.1);
-            border-color: var(--red);
-            transform: translateY(-5px);
-        }
-        
-        .faq-question {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-        }
-        
-        .faq-question h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--dark);
-        }
-        
-        .faq-question i {
-            color: var(--red);
-            font-size: 1.2rem;
-            transition: transform 0.3s ease;
-        }
-        
-        .faq-item.active .faq-question i {
-            transform: rotate(180deg);
-        }
-        
-        .faq-answer {
-            display: none;
-            overflow: hidden;
-            transition: max-height 0.3s ease, margin 0.3s ease;
-            margin-top: 0;
-            color: var(--gray);
-        }
-        
-        .faq-item.active .faq-answer {
-            display: block;
-            margin-top: 20px;
-        }
-        
-        /* ===== КОНТАКТЫ ===== */
-        .contacts {
-            background: white;
-        }
-        
-        .contacts-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-        
-        .contacts-info h2 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-        
-        .contacts-list {
-            margin: 30px 0;
-        }
-
-        .contacts-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 30px;
-        }
-
-        .contacts-actions .btn { max-width: 100%; }
-
-        @media (max-width: 480px) {
-            .contacts-actions { flex-direction: column; align-items: stretch; }
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            margin-bottom: 20px;
-            transition: transform 0.3s ease;
-        }
-        
-        .contact-item:hover {
-            transform: translateX(10px);
-        }
-        
-        .contact-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(229,62,62,0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--red);
-            font-size: 1.3rem;
-            flex-shrink: 0;
-            transition: all 0.3s ease;
-        }
-        
-        .contact-item:hover .contact-icon {
-            background: var(--red);
-            color: white;
-            transform: scale(1.1);
-        }
-        
-        .contact-link {
-            color: inherit;
-            text-decoration: underline;
-            text-decoration-color: transparent;
-            text-underline-offset: 3px;
-        }
-        .contact-link:hover, .contact-link:focus-visible {
-            text-decoration-color: currentColor;
-        }
-        .contact-link:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 3px;
-        }
-
-        .contact-text {
-            font-size: 1.1rem;
-            flex: 1;
-            overflow-wrap: break-word;
-            word-wrap: break-word;
-            word-break: break-word;
-        }
-        
-        .contact-text strong {
-            display: block;
-            font-size: 1.3rem;
-            color: var(--dark);
-            margin-bottom: 4px;
-        }
-        
-        .contacts-map {
-            border-radius: 25px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-        }
-        
-        .contacts-map:hover {
-            transform: scale(1.02);
-            box-shadow: 0 25px 50px rgba(229,62,62,0.2);
-        }
-        
-        .contacts-map iframe {
-            width: 100%;
-            height: 400px;
-            border: 0;
-            display: block;
-        }
-        
-        /* ===== ФУТЕР ===== */
-        .footer {
-            background: #0a0a0a;
-            color: white;
-            padding: 70px 0 30px;
-        }
-        
-        .footer-grid {
-            display: grid;
-            grid-template-columns: minmax(180px, 1.35fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr) minmax(280px, 1.6fr);
-            gap: 40px 24px;
-            margin-bottom: 50px;
-        }
-        
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-        
-        .footer-logo-img {
-            position: relative;
-            width: 220px;
-            max-width: 100%;
-            aspect-ratio: 4;
-            flex-shrink: 0;
-        }
-        .footer-logo-img img {
-            display: block;
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 45%;
-        }
-        
-        .footer-about {
-            color: #a0aec0;
-            line-height: 1.8;
-        }
-        
-        .footer-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 25px;
-            color: white;
-            position: relative;
-        }
-        
-        .footer-title:after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 50px;
-            height: 3px;
-            background: var(--red);
-            transition: width 0.3s ease;
-        }
-        
-        .footer-title:hover:after {
-            width: 80px;
-        }
-        
-        .footer-link-group > summary { list-style: none; cursor: default; }
-        .footer-link-group > summary::-webkit-details-marker { display: none; }
-        .footer-link-group .footer-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-        .footer-chevron { display: none; width: 20px; height: 20px; flex: 0 0 20px; color: var(--red); }
-        .footer-link-group > summary:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 4px; }
-        @media (max-width: 768px) {
-            .footer-link-group > summary { cursor: pointer; }
-            .footer-link-group .footer-title { min-height: 44px; margin-bottom: 0; }
-            .footer-link-group[open] .footer-title { margin-bottom: 25px; }
-            .footer-chevron { display: block; }
-            .footer-link-group[open] .footer-chevron { transform: rotate(180deg); }
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-        
-        .footer-links li {
-            margin-bottom: 15px;
-            transition: transform 0.3s ease;
-        }
-        
-        .footer-links li:hover {
-            transform: translateX(5px);
-        }
-        
-        .footer-links a {
-            color: #a0aec0;
-            text-decoration: none;
-            transition: color 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .footer-links a:hover {
-            color: var(--red);
-        }
-        
-        .footer-phone {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: white;
-            text-decoration: none;
-            display: inline-block;
-            margin-bottom: 15px;
-            word-break: break-word;
-            transition: all 0.3s ease;
-        }
-        
-        .footer-phone:hover {
-            color: var(--red);
-            transform: scale(1.05);
-        }
-        
-        .footer-social {
-            display: flex;
-            gap: 15px;
-            margin-top: 25px;
-        }
-        
-        .social-icon {
-            position: relative; display: inline-flex; align-items: center; justify-content: center;
-            width: 45px; height: 45px; flex-shrink: 0; border-radius: 12px;
-            background: transparent; color: white; text-decoration: none; transition: transform .2s ease;
-        }
-        .social-icon svg, .social-icon img, .social-icon i {
-            display: block; width: 34px; height: 34px; flex-shrink: 0;
-        }
-        .social-icon img { object-fit: contain; border-radius: 9px; }
-        .social-icon--whatsapp i {
-            display: inline-flex; align-items: center; justify-content: center;
-            background: #25d366; border-radius: 50%; font-size: 25px;
-        }
-        .social-icon:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-        @media (hover: hover) and (pointer: fine) {
-            .social-icon:hover { transform: translateY(-2px); }
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid #333;
-            color: #718096;
-        }
-        
-        .footer-bottom a {
-            color: #718096;
-            text-decoration: none;
-            transition: color 0.3s ease;
-            cursor: pointer;
-        }
-        
-        .footer-bottom a:hover {
-            color: var(--red);
-        }
-        
-        /* ===== SEO ТЕКСТ ===== */
-        .seo-text {
-            background: #111;
-            color: #a0aec0;
-            padding: 30px 0;
-            border-top: 1px solid #333;
-        }
-        
-        .seo-content {
-            max-height: 100px;
-            overflow: hidden;
-            transition: max-height 0.5s ease;
-            position: relative;
-        }
-        
-        /* The phone link follows the preview in the last paragraph. */
-        .seo-content:not(.expanded) p:last-child .contact-link {
-            visibility: hidden;
-        }
-
-        .seo-content.expanded {
-            max-height: none;
-        }
-        
-        .footer-legal {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0 16px;
-        }
-        .footer-legal a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 44px;
-            max-width: 100%;
-            text-align: center;
-        }
-
-        .seo-content p {
-            margin-bottom: 15px;
-            line-height: 1.7;
-        }
-        
-        .seo-toggle {
-            background: var(--button-red-bg);
-            color: white;
-            border: 1px solid #c62b35;
-            box-shadow: var(--button-red-shadow);
-            padding: 10px 25px;
-            border-radius: 30px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 15px;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        @media (hover: hover) and (pointer: fine) {
-            .seo-toggle:hover {
-                background: var(--button-red-hover);
-                transform: translateY(-2px);
-                box-shadow: 0 10px 22px rgba(154,24,36,.32), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(105,12,24,.18);
-            }
-        }
-        .seo-toggle:active {
-            transform: translateY(1px);
-            box-shadow: 0 3px 8px rgba(154,24,36,.22), inset 0 2px 4px rgba(105,12,24,.24);
-        }
-        
-        .seo-toggle i {
-            transition: transform 0.3s ease;
-        }
-        
-        .seo-toggle.active i {
-            transform: rotate(180deg);
-        }
-        
-        .back-to-top {
-            position: fixed; right: 24px; bottom: calc(144px + env(safe-area-inset-bottom, 0px));
-            z-index: 998; display: inline-flex; align-items: center; justify-content: center;
-            width: 46px; height: 46px; padding: 0; border: 1px solid #c62b35; border-radius: 50%;
-            background: var(--button-red-bg); color: white; box-shadow: var(--button-red-shadow);
-            cursor: pointer; transition: transform .16s ease, box-shadow .2s ease, background .2s ease;
-        }
-        .back-to-top[hidden] { display: none; }
-        .back-to-top svg { display: block; width: 22px; height: 22px; pointer-events: none; }
-        .back-to-top:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-        @media (hover: hover) and (pointer: fine) {
-            .back-to-top:hover { background: var(--button-red-hover); transform: translateY(-2px); }
-        }
-        .back-to-top:active { transform: translateY(1px); }
-        @media (max-width: 768px) {
-            .form-in-view .back-to-top { visibility: hidden; pointer-events: none; }
-        }
-        @media (max-width: 640px) {
-            .back-to-top { right: 16px; width: 42px; height: 42px; }
-            .back-to-top svg { width: 20px; height: 20px; }
-        }
-
-        /* ===== МОДАЛКИ ===== */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.9);
-            backdrop-filter: blur(5px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .modal.active {
-            display: flex;
-            animation: fadeIn 0.3s ease;
-        }
-        
-        .modal-content {
-            background: white;
-            padding: 50px;
-            border-radius: 30px;
-            max-width: 600px;
-            width: 90%;
-            position: relative;
-            animation: modalSlideIn 0.5s;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        
-        .modal-content h3 {
-            margin-bottom: 25px;
-            font-size: 1.8rem;
-            color: var(--dark);
-        }
-        
-        .modal-content p {
-            margin-bottom: 20px;
-            color: var(--gray);
-            line-height: 1.7;
-        }
-        
-        .modal-close {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 44px;
-            padding: 0;
-            border: 0;
-            border-radius: 50%;
-            background: transparent;
-            appearance: none;
-            outline: none;
-            font-family: inherit;
-            font-size: 2rem;
-            line-height: 1;
-            cursor: pointer;
-            color: #999;
-            transition: all 0.3s ease;
-        }
-        .modal-close:focus-visible {
-            outline: 2px solid var(--red);
-            outline-offset: 2px;
-        }
-        .modal-content h3 { padding-right: 44px; }
-        .modal-content [data-modal-initial-focus]:focus { outline: none; }
-
-        #estimateModal.active, #estimateModal .estimate-dialog { animation: none; }
-        #estimateModal .estimate-dialog {
-            width: calc(100% - 32px); max-width: 560px; padding: 0;
-            max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
-            overflow: hidden;
-        }
-        .estimate-modal-body {
-            max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
-            overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
-        }
-        #estimateModal .modal-close { z-index: 2; top: 10px; right: 10px; background: white; }
-        #estimateModal .form-card { padding: 28px 24px 24px; border-radius: 0; box-shadow: none; }
-        #estimateModal .form-title { margin: 0 0 18px; padding-right: 40px; font-size: 1.5rem; line-height: 1.3; }
-        #estimateModal .form-grid { gap: 12px; }
-        #estimateModal .form-group { margin-bottom: 0; }
-        #estimateModal .form-group input, #estimateModal .condition-select-trigger { min-height: 52px; padding-block: 12px; }
-        #estimateModal .photo-upload-area { padding: 14px 16px; margin: 0; }
-        #estimateModal .photo-upload-area:hover { transform: none; }
-        #estimateModal #submitBtn { margin-top: 16px; min-height: 52px; padding: 12px 20px; }
-        #estimateModal .form-consent { margin: 12px 0 0; color: #666; font-size: .8rem; line-height: 1.4; }
-        .estimate-open .condition-select-options { z-index: 2100; }
-        @media (max-width: 480px) {
-            #estimateModal .estimate-dialog { width: calc(100% - 24px); }
-            #estimateModal .form-card { padding: 24px 20px; }
-            #estimateModal .form-title { font-size: 1.25rem; }
-            #estimateModal #submitBtn { padding-inline: 14px; font-size: .9rem; }
-        }
-
-        #callbackModal .modal-content { padding: 32px 36px; }
-        #callbackModal h3 { margin-bottom: 12px; line-height: 1.25; }
-        .modal-content .callback-intro { margin: 0 0 20px; line-height: 1.5; }
-        .callback-form { display: grid; gap: 16px; }
-        .callback-form .form-group { margin: 0; }
-        .callback-form .callback-policy {
-            margin: 0;
-            color: #666;
-            font-size: .8rem;
-            line-height: 1.5;
-            text-align: center;
-        }
-        @media (max-width: 480px) {
-            #callbackModal .modal-content { padding: 28px 20px 24px; }
-            #callbackModal h3 { font-size: 1.35rem; }
-        }
-        
-        .modal-close:hover {
-            color: var(--red);
-            transform: rotate(90deg);
-        }
-        
-        /* ===== ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ===== */
-        .policy-list {
-            list-style: none;
-            padding: 0;
-            margin: 20px 0;
-        }
-        
-        .policy-list li {
-            margin-bottom: 15px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-        
-        .policy-list li i {
-            color: var(--red);
-            margin-top: 3px;
-        }
-        
-        /* ===== АДАПТИВ ДЛЯ МОБИЛЬНЫХ ===== */
         @media (max-width: <?= $phoneHeroMobileMaxWidth ?>px) {
             .container { padding: 0 20px; }
             .benefits-grid,
@@ -5072,38 +3468,38 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <div class="hero-feature"><span class="hero-feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M6 9a12 12 0 1 1-2 12M3 5v8h8"/><text x="16" y="20" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial, sans-serif" font-size="10" font-weight="700">24/7</text></svg></span><span>Работаем 24/7</span></div>
                 </div><?php if ($isAutovykupPage): ?><div class="hero-features legacy-desktop-features">
                     <div class="hero-feature">
-                        <i class="fas fa-check-circle"></i>
+                        <i aria-hidden="true" class="fas fa-check-circle"></i>
                         <span class="hero-desktop-copy">Наличные/перевод</span><span class="hero-mobile-copy">Бесплатный эвакуатор</span>
                     </div>
                     <div class="hero-feature">
-                        <i class="fas fa-check-circle"></i>
+                        <i aria-hidden="true" class="fas fa-check-circle"></i>
                         <span class="hero-desktop-copy">Юридическая чистота</span><span class="hero-mobile-copy">Любое состояние</span>
                     </div>
                     <div class="hero-feature">
-                        <i class="fas fa-check-circle"></i>
+                        <i aria-hidden="true" class="fas fa-check-circle"></i>
                         <span class="hero-desktop-copy">Работаем 24/7</span><span class="hero-mobile-copy">Оформление за наш счёт</span>
                     </div>
                 </div><?php endif; ?><?php else: ?><div class="hero-features">
                     <div class="hero-feature">
-                        <i class="fas fa-check-circle"></i>
+                        <i aria-hidden="true" class="fas fa-check-circle"></i>
                         <span class="hero-desktop-copy">Наличные/перевод</span><span class="hero-mobile-copy">Бесплатный эвакуатор</span>
                     </div>
                     <div class="hero-feature">
-                        <i class="fas fa-check-circle"></i>
+                        <i aria-hidden="true" class="fas fa-check-circle"></i>
                         <span class="hero-desktop-copy">Юридическая чистота</span><span class="hero-mobile-copy">Любое состояние</span>
                     </div>
                     <div class="hero-feature">
-                        <i class="fas fa-check-circle"></i>
+                        <i aria-hidden="true" class="fas fa-check-circle"></i>
                         <span class="hero-desktop-copy">Работаем 24/7</span><span class="hero-mobile-copy">Оформление за наш счёт</span>
                     </div>
                 </div><?php endif; ?>
                 
                 <div class="hero-buttons">
                     <button class="btn btn-primary" onclick="openModal('callback')">
-                        <i class="fas fa-phone"></i> Заказать звонок
+                        <i aria-hidden="true" class="fas fa-phone"></i> Заказать звонок
                     </button>
                     <button class="btn btn-secondary" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
-                        <i class="fas fa-calculator"></i> <span class="hero-desktop-copy">Оценить авто</span><span class="hero-mobile-copy">Узнать стоимость авто</span>
+                        <i aria-hidden="true" class="fas fa-calculator"></i> <span class="hero-desktop-copy">Оценить авто</span><span class="hero-mobile-copy">Узнать стоимость авто</span>
                     </button>
                 </div>
                 
@@ -5126,7 +3522,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             <div class="hero-form" id="form">
                 <div class="form-card">
                     <h2 class="form-title" id="estimateTitle" tabindex="-1" data-modal-initial-focus>
-                        <i class="fas fa-bolt"></i> УЗНАТЬ СТОИМОСТЬ
+                        <i aria-hidden="true" class="fas fa-bolt"></i> УЗНАТЬ СТОИМОСТЬ
                     </h2>
                     
                     <form id="orderForm" method="post" enctype="multipart/form-data">
@@ -5142,23 +3538,23 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                         <div class="form-grid">
                             <div class="form-group">
                                 <input type="text" name="name" id="name" placeholder="Ваше имя" maxlength="100" pattern="(?=.*\p{L})[\p{L}\p{M} '\u2019\u02BC\-]{1,100}" title="Буквы, пробелы, дефис или апостроф — без цифр" data-person-name required aria-label="Ваше имя" autocomplete="name">
-                                <i class="fas fa-user"></i>
+                                <i aria-hidden="true" class="fas fa-user"></i>
                             </div>
                             <div class="form-group">
                                 <input type="tel" name="phone" id="phone" placeholder="+7 (___) ___-__-__" required aria-label="Номер телефона" autocomplete="tel">
-                                <i class="fas fa-phone"></i>
+                                <i aria-hidden="true" class="fas fa-phone"></i>
                             </div>
                             <div class="form-group">
                                 <input type="text" name="car_brand" maxlength="120" placeholder="Марка и модель" aria-label="Марка и модель">
-                                <i class="fas fa-car"></i>
+                                <i aria-hidden="true" class="fas fa-car"></i>
                             </div>
                             <div class="form-group">
                                 <input type="text" name="car_year" placeholder="Год выпуска" aria-label="Год выпуска" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" data-digits-max="4" data-year-max="<?= (int)date('Y') + 1 ?>" title="Год выпуска: от 1886 до <?= (int)date('Y') + 1 ?>">
-                                <i class="fas fa-calendar"></i>
+                                <i aria-hidden="true" class="fas fa-calendar"></i>
                             </div>
                             <div class="form-group">
                                 <input type="text" name="car_mileage" placeholder="Пробег, км" aria-label="Пробег в километрах" inputmode="numeric" maxlength="7" pattern="[0-9]{1,7}" data-digits-max="7">
-                                <i class="fas fa-tachometer-alt"></i>
+                                <i aria-hidden="true" class="fas fa-tachometer-alt"></i>
                             </div>
                             <div class="form-group">
                                 <select name="car_condition" aria-label="Состояние авто">
@@ -5173,7 +3569,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                             
                             <div class="form-group" style="grid-column: 1 / -1;">
                                 <input type="text" name="desired_price" id="desired_price" placeholder="Желаемая цена, ₽" inputmode="numeric" maxlength="10" pattern="[0-9]{1,10}" data-digits-max="10" aria-label="Желаемая цена в рублях">
-                                <i class="fas fa-ruble-sign"></i>
+                                <i aria-hidden="true" class="fas fa-ruble-sign"></i>
                             </div>
                             
                             <div class="form-group photo-upload-group">
@@ -5189,11 +3585,11 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                         </div>
                         
                         <button type="submit" id="submitBtn" class="btn btn-primary btn-block" disabled>
-                            <i class="fas fa-calculator"></i> ОЦЕНИТЬ АВТО — БЕСПЛАТНО
+                            <i aria-hidden="true" class="fas fa-calculator"></i> ОЦЕНИТЬ АВТО — БЕСПЛАТНО
                         </button>
                         
                         <p class="form-consent">
-                            <i class="fas fa-lock" style="color: var(--red);"></i>
+                            <i aria-hidden="true" class="fas fa-lock" style="color: var(--red);"></i>
                             Отправляя форму, вы соглашаетесь с 
                             <a href="#" onclick="openModal('policy'); return false;" style="color: var(--red-dark); text-decoration: underline;">политикой конфиденциальности</a>
                         </p>
@@ -5211,7 +3607,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
     <div class="container">
         <div class="hot-lead-box">
             <div class="hot-lead-text">
-                <span class="hot-lead-badge"><i class="fas fa-fire"></i> Горячая заявка</span>
+                <span class="hot-lead-badge"><i aria-hidden="true" class="fas fa-fire"></i> Горячая заявка</span>
             <h2>На сегодня осталось выездов оценщика: <b id="slotsLeft">1</b></h2>
                 <p>Оставьте заявку сейчас, и мы закрепим за вами свободное время выезда.</p>
             </div>
@@ -5234,42 +3630,42 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         
         <div class="special-grid">
             <div class="special-card">
-                <i class="fas fa-car"></i>
+                <i aria-hidden="true" class="fas fa-car"></i>
                 <h3>Целые</h3>
                 <p>Без повреждений, в идеальном состоянии</p>
             </div>
             <div class="special-card">
-                <i class="fas fa-crash"></i>
+                <i aria-hidden="true" class="fas fa-crash"></i>
                 <h3>Битые / ДТП</h3>
                 <p>Любые повреждения, тотальные</p>
             </div>
             <div class="special-card">
-                <i class="fas fa-building"></i>
+                <i aria-hidden="true" class="fas fa-building"></i>
                 <h3>Кредитные</h3>
                 <p>С невыплаченным кредитом, залоговые</p>
             </div>
             <div class="special-card">
-                <i class="fas fa-tools"></i>
+                <i aria-hidden="true" class="fas fa-tools"></i>
                 <h3>Не на ходу</h3>
                 <p>Сломанные, после пожара, затопления</p>
             </div>
             <div class="special-card">
-                <i class="fas fa-file-invoice"></i>
+                <i aria-hidden="true" class="fas fa-file-invoice"></i>
                 <h3>С запретами</h3>
                 <p>Ограничения ГИБДД, аресты</p>
             </div>
             <div class="special-card">
-                <i class="fas fa-truck"></i>
+                <i aria-hidden="true" class="fas fa-truck"></i>
                 <h3>Коммерческие</h3>
                 <p>Грузовики, автобусы, спецтехника</p>
             </div>
             <div class="special-card">
-                <i class="fas fa-flag"></i>
+                <i aria-hidden="true" class="fas fa-flag"></i>
                 <h3>Китайские авто</h3>
                 <p>Haval, Geely, Chery, Exeed</p>
             </div>
             <div class="special-card">
-                <i class="fas fa-key"></i>
+                <i aria-hidden="true" class="fas fa-key"></i>
                 <h3>Без документов</h3>
                 <p>Потерян ПТС, СТС, дубликаты</p>
             </div>
@@ -5312,7 +3708,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <div class="case-desc">Срочный выкуп</div>
                     <div class="case-summary">
                         <span class="case-price">1 050 000 ₽</span>
-                        <span class="case-time"><i class="fas fa-clock"></i> 1 час</span>
+                        <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 1 час</span>
                     </div>
                     <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                         <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5329,7 +3725,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             <div class="case-desc">Срочный выкуп</div>
             <div class="case-summary">
                 <span class="case-price">800 000 ₽</span>
-                <span class="case-time"><i class="fas fa-clock"></i> 30 мин</span>
+                <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 30 мин</span>
             </div>
             <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                 <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5345,7 +3741,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             <div class="case-desc">Срочный выкуп</div>
             <div class="case-summary">
                 <span class="case-price">800 000 ₽</span>
-                <span class="case-time"><i class="fas fa-clock"></i> 45 мин</span>
+                <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 45 мин</span>
             </div>
             <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                 <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5361,7 +3757,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             <div class="case-desc">Срочный выкуп</div>
             <div class="case-summary">
                 <span class="case-price">850 000 ₽</span>
-                <span class="case-time"><i class="fas fa-clock"></i> 40 мин</span>
+                <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 40 мин</span>
             </div>
             <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                 <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5377,7 +3773,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <div class="case-desc">Срочный выкуп</div>
                     <div class="case-summary">
                         <span class="case-price">200 000 ₽</span>
-                        <span class="case-time"><i class="fas fa-clock"></i> 40 мин</span>
+                        <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 40 мин</span>
                     </div>
                     <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                         <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5393,7 +3789,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <div class="case-desc">Срочный выкуп</div>
                     <div class="case-summary">
                         <span class="case-price">550 000 ₽</span>
-                        <span class="case-time"><i class="fas fa-clock"></i> 1 час</span>
+                        <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 1 час</span>
                     </div>
                     <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                         <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5409,7 +3805,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <div class="case-desc">Срочный выкуп</div>
                     <div class="case-summary">
                         <span class="case-price">280 000 ₽</span>
-                        <span class="case-time"><i class="fas fa-clock"></i> 45 мин</span>
+                        <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 45 мин</span>
                     </div>
                     <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                         <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5425,7 +3821,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <div class="case-desc">Срочный выкуп</div>
                     <div class="case-summary">
                         <span class="case-price">800 000 ₽</span>
-                        <span class="case-time"><i class="fas fa-clock"></i> 1 час</span>
+                        <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 1 час</span>
                     </div>
                     <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                         <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5441,7 +3837,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <div class="case-desc">Срочный выкуп</div>
                     <div class="case-summary">
                         <span class="case-price">600 000 ₽</span>
-                        <span class="case-time"><i class="fas fa-clock"></i> 50 мин</span>
+                        <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 50 мин</span>
                     </div>
                     <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                         <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5457,7 +3853,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <div class="case-desc">Срочный выкуп</div>
                     <div class="case-summary">
                         <span class="case-price">280 000 ₽</span>
-                        <span class="case-time"><i class="fas fa-clock"></i> 40 мин</span>
+                        <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 40 мин</span>
                     </div>
                     <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                         <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5473,7 +3869,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <div class="case-desc">Срочный выкуп</div>
                     <div class="case-summary">
                         <span class="case-price">510 000 ₽</span>
-                        <span class="case-time"><i class="fas fa-clock"></i> 1 час</span>
+                        <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 1 час</span>
                     </div>
                     <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                         <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5489,7 +3885,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     <div class="case-desc">Срочный выкуп</div>
                     <div class="case-summary">
                         <span class="case-price">1 000 000 ₽</span>
-                        <span class="case-time"><i class="fas fa-clock"></i> 45 мин</span>
+                        <span class="case-time"><i aria-hidden="true" class="fas fa-clock"></i> 45 мин</span>
                     </div>
                     <button class="btn btn-primary case-cta" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                         <i class="fas fa-calculator" aria-hidden="true"></i><span>Оценить авто</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -5809,51 +4205,51 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         
         <div class="faq-grid">
             <div class="faq-item">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="home-faq-answer-1">
                     <h3>Можно продать автомобиль без ПТС?</h3>
-                    <i class="fas fa-chevron-down"></i>
+                    <i aria-hidden="true" class="fas fa-chevron-down"></i>
                 </div>
-                <div class="faq-answer">
+                <div class="faq-answer" id="home-faq-answer-1">
                     <p>Да, мы выкупаем авто без ПТС. Если документ утерян — поможем восстановить. 
                     Если авто в залоге — работаем с банками. В любом случае найдем решение.</p>
                 </div>
             </div>
             <div class="faq-item">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="home-faq-answer-2">
                     <h3>Как происходит оценка автомобиля?</h3>
-                    <i class="fas fa-chevron-down"></i>
+                    <i aria-hidden="true" class="fas fa-chevron-down"></i>
                 </div>
-                <div class="faq-answer">
+                <div class="faq-answer" id="home-faq-answer-2">
                     <p>Два варианта: 1) По фото в WhatsApp/Telegram или любой другой месенджер — предварительная цена за 5 минут. 
                     2) Бесплатный выезд оценщика — точная цена на месте. Осмотр занимает 15-20 минут.</p>
                 </div>
             </div>
             <div class="faq-item">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="home-faq-answer-3">
                     <h3>Выкупаете кредитные авто?</h3>
-                    <i class="fas fa-chevron-down"></i>
+                    <i aria-hidden="true" class="fas fa-chevron-down"></i>
                 </div>
-                <div class="faq-answer">
+                <div class="faq-answer" id="home-faq-answer-3">
                     <p>Да, это наша специализация. Мы сами связываемся с банком, запрашиваем сумму остатка, 
                     переводим деньги банку, остаток — вам. Никаких кредитов на вас не переоформляем.</p>
                 </div>
             </div>
             <div class="faq-item">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="home-faq-answer-4">
                     <h3>Какие документы нужны для сделки?</h3>
-                    <i class="fas fa-chevron-down"></i>
+                    <i aria-hidden="true" class="fas fa-chevron-down"></i>
                 </div>
-                <div class="faq-answer">
+                <div class="faq-answer" id="home-faq-answer-4">
                     <p>Минимальный набор: паспорт продавца, ПТС, СТС. Если собственник не один — 
                     нужны паспорта всех собственников или доверенность. Если авто в браке — согласие супруга.</p>
                 </div>
             </div>
             <div class="faq-item">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="home-faq-answer-5">
                     <h3>Есть ли скрытые комиссии?</h3>
-                    <i class="fas fa-chevron-down"></i>
+                    <i aria-hidden="true" class="fas fa-chevron-down"></i>
                 </div>
-                <div class="faq-answer">
+                <div class="faq-answer" id="home-faq-answer-5">
                     <p>Нет. Называем финальную цену и платим ровно столько. Никаких процентов за снятие с учета, 
                     эвакуатор, оформление — всё бесплатно. Вы получаете ту сумму, о которой договорились.</p>
                 </div>
@@ -5881,7 +4277,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         <div class="benefits-grid">
             <div class="benefit-card">
                 <div class="benefit-icon">
-                    <i class="fas fa-money-bill-wave"></i>
+                    <i aria-hidden="true" class="fas fa-money-bill-wave"></i>
                 </div>
                 <h3>Деньги сразу</h3>
                 <p>Наличные или перевод на карту в день сделки. Без задержек и скрытых комиссий.</p>
@@ -5900,28 +4296,28 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
             </div>
             <div class="benefit-card">
                 <div class="benefit-icon">
-                    <i class="fas fa-camera"></i>
+                    <i aria-hidden="true" class="fas fa-camera"></i>
                 </div>
                 <h3>Онлайн-оценка</h3>
                 <p>Узнайте цену за 5 минут по фото. Точность 97%.</p>
             </div>
             <div class="benefit-card">
                 <div class="benefit-icon">
-                    <i class="fas fa-file-signature"></i>
+                    <i aria-hidden="true" class="fas fa-file-signature"></i>
                 </div>
                 <h3>Юридическая чистота</h3>
                 <p>Оформляем по регламенту ГИБДД. Проверка на штрафы и запреты.</p>
             </div>
             <div class="benefit-card">
                 <div class="benefit-icon">
-                    <i class="fas fa-clock"></i>
+                    <i aria-hidden="true" class="fas fa-clock"></i>
                 </div>
                 <h3>Работаем 24/7</h3>
                 <p>В любое время, даже ночью и в праздники. Без выходных.</p>
             </div>
             <div class="benefit-card">
                 <div class="benefit-icon">
-                    <i class="fas fa-shield-alt"></i>
+                    <i aria-hidden="true" class="fas fa-shield-alt"></i>
                 </div>
                 <h3>Снимем с учета</h3>
                 <p>Полное сопровождение в ГИБДД. Сохраняем номера. Работаем 24/7.</p>
@@ -5948,7 +4344,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                 <div class="contacts-list">
                     <div class="contact-item">
                         <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
+                            <i aria-hidden="true" class="fas fa-phone"></i>
                         </div>
                         <div class="contact-text">
                             <strong><a class="contact-link" href="tel:+7<?= substr(SITE_PHONE, 1) ?>"><?= SITE_PHONE_FORMATTED ?></a></strong>
@@ -5957,7 +4353,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     </div>
                     <div class="contact-item">
                         <div class="contact-icon">
-                            <i class="fab fa-telegram"></i>
+                            <i aria-hidden="true" class="fab fa-telegram"></i>
                         </div>
                         <div class="contact-text">
                             <strong><a class="contact-link" href="<?= SITE_TELEGRAM ?>" target="_blank" rel="noopener noreferrer">Telegram</a></strong>
@@ -5966,7 +4362,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     </div>
                     <div class="contact-item">
                         <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
+                            <i aria-hidden="true" class="fas fa-envelope"></i>
                         </div>
                         <div class="contact-text">
                             <strong style="font-size: clamp(1rem, 4vw, 1.3rem); word-break: break-word;"><a class="contact-link" href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a></strong>
@@ -5975,7 +4371,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                     </div>
                     <div class="contact-item">
                         <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
+                            <i aria-hidden="true" class="fas fa-map-marker-alt"></i>
                         </div>
                         <div class="contact-text">
                             <strong>Санкт-Петербург</strong>
@@ -5986,7 +4382,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
                 
                 <div class="contacts-actions">
                     <button class="btn btn-primary" type="button" aria-haspopup="dialog" aria-controls="callbackModal" onclick="openModal('callback')">
-                        <i class="fas fa-phone"></i> Заказать звонок
+                        <i aria-hidden="true" class="fas fa-phone"></i> Заказать звонок
                     </button>
                     <button class="btn btn-primary" type="button" aria-haspopup="dialog" aria-controls="estimateModal" onclick="openModal('estimate')">
                         <i class="fas fa-calculator" aria-hidden="true"></i> Оценить авто
@@ -6092,13 +4488,13 @@ $allStations = $seoData;
             <details class="footer-link-group" open>
                 <summary><h2 class="footer-title">Быстрые ссылки<svg class="footer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></h2></summary>
                 <ul class="footer-links">
-                    <li><a href="/"><i class="fas fa-chevron-right"></i> Главная</a></li>
-                    <li><a href="#form"><i class="fas fa-chevron-right"></i> Оценка онлайн</a></li>
-                    <li><a href="<?= $homeAnchorPrefix ?>#cases"><i class="fas fa-chevron-right"></i> Кейсы</a></li>
-                    <li><a href="<?= $homeAnchorPrefix ?>#reviews"><i class="fas fa-chevron-right"></i> Отзывы</a></li>
-                    <li><a href="#steps"><i class="fas fa-chevron-right"></i> Как мы работаем</a></li>
-                    <li><a href="#faq"><i class="fas fa-chevron-right"></i> Вопросы</a></li>
-                    <li><a href="#contacts"><i class="fas fa-chevron-right"></i> Контакты</a></li>
+                    <li><a href="/"><i aria-hidden="true" class="fas fa-chevron-right"></i> Главная</a></li>
+                    <li><a href="#form"><i aria-hidden="true" class="fas fa-chevron-right"></i> Оценка онлайн</a></li>
+                    <li><a href="<?= $homeAnchorPrefix ?>#cases"><i aria-hidden="true" class="fas fa-chevron-right"></i> Кейсы</a></li>
+                    <li><a href="<?= $homeAnchorPrefix ?>#reviews"><i aria-hidden="true" class="fas fa-chevron-right"></i> Отзывы</a></li>
+                    <li><a href="#steps"><i aria-hidden="true" class="fas fa-chevron-right"></i> Как мы работаем</a></li>
+                    <li><a href="#faq"><i aria-hidden="true" class="fas fa-chevron-right"></i> Вопросы</a></li>
+                    <li><a href="#contacts"><i aria-hidden="true" class="fas fa-chevron-right"></i> Контакты</a></li>
                 </ul>
             </details>
             
@@ -6117,12 +4513,12 @@ $allStations = $seoData;
                 <p style="color: #a0aec0; margin-bottom: 10px;">Бесплатно по РФ</p>
                 
                 <p style="color: #a0aec0; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px;">
-                    <i class="fas fa-envelope" style="color: var(--red); margin-top: 3px;"></i>
+                    <i aria-hidden="true" class="fas fa-envelope" style="color: var(--red); margin-top: 3px;"></i>
                     <a class="contact-link" href="mailto:<?= SITE_EMAIL ?>" style="word-break: break-word; flex: 1;"><?= SITE_EMAIL ?></a>
                 </p>
                 
                 <p style="color: #a0aec0; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
-                    <i class="fas fa-map-marker-alt" style="color: var(--red);"></i>
+                    <i aria-hidden="true" class="fas fa-map-marker-alt" style="color: var(--red);"></i>
                     <span>СПб, м. Московская</span>
                 </p>
                 
@@ -6169,13 +4565,13 @@ $allStations = $seoData;
                 </div>
                 <button type="button" class="seo-toggle" id="seoToggle" aria-expanded="false" aria-controls="seoContent" onclick="toggleSeoText()">
                     <span>Читать далее</span>
-                    <i class="fas fa-chevron-down"></i>
+                    <i aria-hidden="true" class="fas fa-chevron-down"></i>
                 </button>
             </div>
         </div>
         
         <div class="footer-bottom">
-            <p><a href="https://romanulin.ru/" target="_blank" rel="noopener noreferrer">© 2025 Автокай</a> — Срочный выкуп авто в СПб. Все права защищены.</p>
+            <p><a href="https://romanulin.ru/" target="_blank" rel="noopener noreferrer">© <?= date('Y') ?> Автокай</a> — Срочный выкуп авто в СПб. Все права защищены.</p>
             <p class="footer-legal" style="margin-top: 10px; font-size: 0.8rem;">
                 <a href="#" onclick="openModal('policy'); return false;" style="color: #718096; text-decoration: none;">Политика конфиденциальности</a> 
                 <a href="#" onclick="openModal('agreement'); return false;" style="color: #718096; text-decoration: none;">Пользовательское соглашение</a>
@@ -6220,14 +4616,14 @@ $allStations = $seoData;
             
             <div class="form-group">
                 <input type="text" name="name" id="callbackName" placeholder="Ваше имя" maxlength="100" pattern="(?=.*\p{L})[\p{L}\p{M} '\u2019\u02BC\-]{1,100}" title="Буквы, пробелы, дефис или апостроф — без цифр" data-person-name required aria-label="Ваше имя" autocomplete="name">
-                <i class="fas fa-user"></i>
+                <i aria-hidden="true" class="fas fa-user"></i>
             </div>
             <div class="form-group">
                 <input type="tel" name="phone" id="callbackPhone" placeholder="+7 (___) ___-__-__" required aria-label="Номер телефона" autocomplete="tel">
-                <i class="fas fa-phone"></i>
+                <i aria-hidden="true" class="fas fa-phone"></i>
             </div>
             <button type="submit" id="callbackSubmitBtn" class="btn btn-primary btn-block" disabled>
-                <i class="fas fa-phone"></i> Перезвоните мне
+                <i aria-hidden="true" class="fas fa-phone"></i> Перезвоните мне
             </button>
             
             <p class="callback-policy">
@@ -6242,7 +4638,7 @@ $allStations = $seoData;
 <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-label="Заявка принята">
     <div class="modal-content" style="text-align: center;">
         <button type="button" class="modal-close" aria-label="Закрыть" onclick="closeModal('success')">&times;</button>
-        <i class="fas fa-check-circle" style="font-size: 6rem; color: var(--red); margin-bottom: 25px;"></i>
+        <i aria-hidden="true" class="fas fa-check-circle" style="font-size: 6rem; color: var(--red); margin-bottom: 25px;"></i>
         <h3 style="margin-bottom: 15px;">Спасибо за заявку!</h3>
         <p style="margin-bottom: 30px; font-size: 1.1rem;">
             Ваша заявка успешно отправлена!<br>Мы свяжемся с вами в ближайшее время.
@@ -6264,17 +4660,17 @@ $allStations = $seoData;
         <h4 style="margin: 20px 0 10px; color: var(--dark);">1. Сбор персональных данных</h4>
         <p>Мы собираем следующие персональные данные:</p>
         <ul class="policy-list">
-            <li><i class="fas fa-check"></i> Имя и номер телефона при заполнении форм</li>
-            <li><i class="fas fa-check"></i> Данные об автомобиле (марка, год, пробег, состояние)</li>
-            <li><i class="fas fa-check"></i> Фотографии автомобиля</li>
+            <li><i aria-hidden="true" class="fas fa-check"></i> Имя и номер телефона при заполнении форм</li>
+            <li><i aria-hidden="true" class="fas fa-check"></i> Данные об автомобиле (марка, год, пробег, состояние)</li>
+            <li><i aria-hidden="true" class="fas fa-check"></i> Фотографии автомобиля</li>
         </ul>
         
         <h4 style="margin: 20px 0 10px; color: var(--dark);">2. Использование данных</h4>
         <p>Персональные данные используются для:</p>
         <ul class="policy-list">
-            <li><i class="fas fa-check"></i> Связи с вами для оценки автомобиля</li>
-            <li><i class="fas fa-check"></i> Оформления сделки купли-продажи</li>
-            <li><i class="fas fa-check"></i> Отправки уведомлений о статусе заявки</li>
+            <li><i aria-hidden="true" class="fas fa-check"></i> Связи с вами для оценки автомобиля</li>
+            <li><i aria-hidden="true" class="fas fa-check"></i> Оформления сделки купли-продажи</li>
+            <li><i aria-hidden="true" class="fas fa-check"></i> Отправки уведомлений о статусе заявки</li>
         </ul>
         
         <h4 style="margin: 20px 0 10px; color: var(--dark);">3. Защита данных</h4>
@@ -6292,7 +4688,7 @@ $allStations = $seoData;
         <p>Управлять cookies и сохранёнными данными сайта можно в настройках браузера. Ограничение технических cookies может повлиять на работу форм.</p>
         
         <p style="margin-top: 25px; color: var(--gray); font-size: 0.9rem;">
-            <i class="fas fa-shield-alt" style="color: var(--red);"></i>
+            <i aria-hidden="true" class="fas fa-shield-alt" style="color: var(--red);"></i>
             Последнее обновление: 21.10.2026
         </p>
         
@@ -6334,7 +4730,7 @@ $allStations = $seoData;
         <p>5.2. Пользователь несет ответственность за достоверность предоставленных документов.</p>
         
         <p style="margin-top: 25px; color: var(--gray); font-size: 0.9rem;">
-            <i class="fas fa-gavel" style="color: var(--red);"></i>
+            <i aria-hidden="true" class="fas fa-gavel" style="color: var(--red);"></i>
             Последнее обновление: 01.03.2025
         </p>
         
@@ -7218,7 +5614,7 @@ document.getElementById('orderForm')?.addEventListener('submit', async function(
         has_photos: selectedFiles.length > 0
     });
     
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+    submitBtn.innerHTML = '<i aria-hidden="true" class="fas fa-spinner fa-spin"></i> Отправка...';
     submitBtn.disabled = true;
     
     let acceptedResponse = false;
@@ -7301,7 +5697,7 @@ document.getElementById('callbackForm')?.addEventListener('submit', async functi
     // Отправляем цель начала заполнения формы звонка
     sendMetricaGoal('callback_start');
     
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+    submitBtn.innerHTML = '<i aria-hidden="true" class="fas fa-spinner fa-spin"></i> Отправка...';
     submitBtn.disabled = true;
     
     let acceptedResponse = false;
