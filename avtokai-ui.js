@@ -1575,18 +1575,21 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // ============================================
 // AUTO CALLBACK: EXIT INTENT OR 70% SCROLL
-// Keep the closed messenger clear of both mobile actions and the cookie notice.
+// Keep the closed messenger clear of mobile buttons and feature text.
 const heroActions = document.querySelector('.hero-buttons');
 if (heroActions && messengerWidget) {
+    const heroBands = [heroActions, ...document.querySelectorAll('.hero .hero-features, .hero .hero-stats')];
     let actionFrame = 0;
     function checkActions() {
         actionFrame = 0;
         let covered = false;
         if (phoneHeroMedia.matches) {
-            const buttons = heroActions.getBoundingClientRect();
             const chat = messengerWidget.getBoundingClientRect();
-            covered = buttons.width > 0 && buttons.bottom > chat.top - 6 && buttons.top < chat.bottom + 6
-                && buttons.right > chat.left - 6 && buttons.left < chat.right + 6;
+            covered = heroBands.some(band => {
+                const bounds = band.getBoundingClientRect();
+                return bounds.width > 0 && bounds.height > 0 && bounds.bottom > chat.top - 6 && bounds.top < chat.bottom + 6
+                    && bounds.right > chat.left - 6 && bounds.left < chat.right + 6;
+            });
         }
         messengerWidget.classList.toggle('over-hero-actions', covered);
     }
@@ -1599,7 +1602,7 @@ if (heroActions && messengerWidget) {
     window.addEventListener('load', scheduleActionCheck, {once: true});
     if (typeof ResizeObserver === 'function') {
         const sizes = new ResizeObserver(scheduleActionCheck);
-        [heroActions, cookieNoticeElement, pageHeader].filter(Boolean).forEach(el => sizes.observe(el));
+        [...heroBands, cookieNoticeElement, pageHeader].filter(Boolean).forEach(el => sizes.observe(el));
     }
     new MutationObserver(scheduleActionCheck).observe(document.body, {attributes: true, attributeFilter: ['class']});
     checkActions();
