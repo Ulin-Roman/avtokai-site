@@ -409,3 +409,4 @@ if (!$isHomeHero) {
     $breadcrumbName = $isStationHero ? 'У метро «' . $stationHeroName . '»'
         : ($isServicePage ? $serviceHeroTitles[$serviceSlug] : ($isCampaignPage ? $campaignPage['hero_title'] : 'Автовыкуп в СПб'));
     $pageBreadcrumbs[] = ['name' => $breadcrumbName, 'url' => $canonicalUrl];
+}
