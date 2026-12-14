@@ -13,6 +13,11 @@ if ($avtokaiRead && $avtokaiPath === '/index.php') {
     header('Location: /' . ($query === '' ? '' : '?' . $query), true, 301);
     exit;
 }
+// Also serve styles on a new install before the static CSS build.
+if ($avtokaiRead && $avtokaiPath === '/landing-styles/') {
+    require __DIR__ . '/css/landing/index.php';
+    exit;
+}
 session_start();
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
