@@ -1716,7 +1716,7 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
     </script>
     
     <link rel="stylesheet" href="/css/shared-layout.css?v=75bb1d2f5136">
-    <script defer src="/avtokai-ui.js?v=20261214-1"
+    <script defer src="/avtokai-ui.js?v=20261214-2"
         data-mobile-max="<?= (int)$phoneHeroMobileMaxWidth ?>"
         data-paths="<?= pageEscape(json_encode(array_map(static fn($slug) => '/' . $slug . '/', array_merge($serviceSlugs, $campaignSlugs)), JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)) ?>"></script>
     <style>
