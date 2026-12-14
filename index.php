@@ -3173,6 +3173,13 @@ if ($isPhoneHero) header('Vary: User-Agent', false);
         .hero-copy-stage { display: contents; }
         /* Shared mobile portrait composition; keep page copy and the single live form. */
         @media (max-width: <?= $phoneHeroMobileMaxWidth ?>px) {
+            /* Before deferred UI runs, keep desktop-only elements out of the mobile grid. */
+            .portrait-hero .hero--offer > .hero-background,
+            .portrait-hero .hero--offer .hero-grid > .hero-form { display: none; }
+            :root { --header-height: 83px; }
+            @media (max-width: 768px) { :root { --header-height: 77px; } }
+            @media (max-width: 600px) { :root { --header-height: 67px; } }
+            :root:not([style*="--cookie-notice-height"]) .messenger-widget { visibility: hidden; }
             .portrait-hero .hero--offer { padding-top: calc(var(--header-height, 80px) + 16px); }
             .portrait-hero .hero-copy-stage {
                 display: grid; grid-area: 1 / 1 / 5 / 2; grid-template-rows: auto auto auto 1fr;
