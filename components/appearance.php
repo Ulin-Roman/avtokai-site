@@ -40,5 +40,5 @@ function avtokaiStylesheet(string $view, int $max): string
     $path = avtokaiStylePath($view, $max);
     if (is_file(dirname(__DIR__) . $path)) return $path;
     // Unbuilt checkouts serve the identical CSS without writing to the web root.
-    return '/css/landing/index.php?view=' . $view . '&max=' . $max . '&v=' . AVTOKAI_CSS_REV;
+    return '/landing-styles/?view=' . $view . '&max=' . $max . '&v=' . AVTOKAI_CSS_REV;
 }
